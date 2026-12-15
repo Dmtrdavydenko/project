@@ -2,6 +2,7 @@ class DataTape {
     constructor(apiUrl) {
         this.apiUrl = apiUrl;
         this.data = [];
+        this.useLocalStorage = false;
     }
     async loadData(action, params = {}) {
         try {
@@ -13,7 +14,7 @@ class DataTape {
                     //return this.data;
                 } catch (error) {
                     console.log("\x1b[34mload hardcode");
-                    return localSpace[action];
+                    //return localSpace[action];
                     //return this.data;
                 }
                 //console.info("Loaded localStorage no localhost");
@@ -197,6 +198,10 @@ class DataTape {
     }
 
     saveState(action, tapeData) {
+        if (!this.useLocalStorage) {
+            console.log("localStorage disabled: save skipped");
+            return;
+        }
         if (action === "getThreads") {
             console.log(tapeData);
             try {
@@ -207,6 +212,9 @@ class DataTape {
         }
     }
     loadState(action) {
+        if (!this.useLocalStorage) {
+            throw new Error("localStorage disabled");
+        }
         try {
             if (action !== "getThreads") throw new Error("No load localStorage");
             const saved = localStorage.getItem('tapeSettings');
@@ -929,13 +937,13 @@ localSpace.getThreads = [
     document.addEventListener("visibilitychange", () => {
 
         if (document.hidden) {
-            //Thread.data = myThread;
-            localStorage.setItem('tapeSettings', JSON.stringify(myThread));
+            // Thread.data = myThread;
+            Thread.saveState('getThreads', myThread);
             console.log(myThread);
         }
     });
     window.addEventListener("beforeunload", () => {
-        localStorage.setItem('tapeSettings', JSON.stringify(myThread));
+        Thread.saveState('getThreads', myThread);
     });
     function create3() {
         const TimeStart = document.createElement("input");

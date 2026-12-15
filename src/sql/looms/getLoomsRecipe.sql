@@ -1,7 +1,7 @@
 SELECT
     COUNT(*) AS cnt,
     l.loom_number AS loom,
-    yt.yarn_name AS yarn_type,
+    yt.yarn_name AS yarn,
     td.density AS tape_density,
     c.color AS tape_color,
     a.additive AS tape_additive,
@@ -18,7 +18,7 @@ FROM looms l
 JOIN fabric_recipe fr ON l.fabric_recipe_id = fr.fabric_recipe_id
 
 -- Присоединяем тип нити
-JOIN yarn_type yt ON fr.yarn_id = yt.yarn_id
+JOIN yarn yt ON fr.yarn_id = yt.id
 
 -- Присоединяем плотность ленты
 JOIN tape_speed ON fr.tape_recipe_id = tape_speed.recipe_id

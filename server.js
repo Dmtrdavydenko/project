@@ -154,7 +154,7 @@ function transformKeys(inputObj) {
     const keyMapping = {
         'type': 'type_id',
         'sleeve_width_density': 'sleeve_w_d_id',
-        'yarn_type': 'yarn_id',
+        'yarn': 'yarn_id',
         'warp_quantity': 'quantity_id',
         'weft_quantity': 'quantity_id',
         'tape_speed': 'densiti_id',
@@ -575,9 +575,6 @@ async function select(body) {
 
                 break;
             case "textile":
-                //const field = ["textile_id", "textile_number", "circular_width", "density", "weft_quantity", "warp_quantity", "warp_name", "warp_name2", "weft_name1", "weft_name2"];
-                // textile_id	textile_width	textile_density	weft_quantity	warp_quantity	warp_name	warp_name2	weft_name1	weft_name2	textile_number	id	circular_width	density
-                // textile_id	weft_quantity	warp_quantity	warp_name	warp_name2	weft_name1	weft_name2	textile_number	id	circular_width	density
 
                 select.fields = [
                     "textile_id",
@@ -659,9 +656,6 @@ async function select(body) {
 
                 break;
             case "sleeve_width_density":
-                //const field = ["textile_id", "textile_number", "circular_width", "density", "weft_quantity", "warp_quantity", "warp_name", "warp_name2", "weft_name1", "weft_name2"];
-                // textile_id	textile_width	textile_density	weft_quantity	warp_quantity	warp_name	warp_name2	weft_name1	weft_name2	textile_number	id	circular_width	density
-                // textile_id	weft_quantity	warp_quantity	warp_name	warp_name2	weft_name1	weft_name2	textile_number	id	circular_width	density
 
                 const { whereClause, whereValues } = where(body.table.where);
                 //const where = body.table?.where.length ? `WHERE ${body.table.where}` : '';
@@ -795,9 +789,6 @@ async function getTable(body) {
                 `
                 break;
             case "textile":
-                //const field = ["textile_id", "textile_number", "circular_width", "density", "weft_quantity", "warp_quantity", "warp_name", "warp_name2", "weft_name1", "weft_name2"];
-                // textile_id	textile_width	textile_density	weft_quantity	warp_quantity	warp_name	warp_name2	weft_name1	weft_name2	textile_number	id	circular_width	density
-                // textile_id	weft_quantity	warp_quantity	warp_name	warp_name2	weft_name1	weft_name2	textile_number	id	circular_width	density
 
                 select.fields = [
                     "textile_id",
@@ -829,9 +820,6 @@ async function getTable(body) {
                 select.pri = descRows.find(row => row.Key === 'PRI')?.Field || null;
                 break;
             case "sleeve_width_density":
-                //const field = ["textile_id", "textile_number", "circular_width", "density", "weft_quantity", "warp_quantity", "warp_name", "warp_name2", "weft_name1", "weft_name2"];
-                // textile_id	textile_width	textile_density	weft_quantity	warp_quantity	warp_name	warp_name2	weft_name1	weft_name2	textile_number	id	circular_width	density
-                // textile_id	weft_quantity	warp_quantity	warp_name	warp_name2	weft_name1	weft_name2	textile_number	id	circular_width	density
 
 
 
@@ -1006,7 +994,7 @@ async function getTape() {
         "JOIN tape_speed ON tape_extrusion.tape_id = tape_speed.recipe_id " +
         "JOIN tape_length ON tape_speed.density_id = tape_length.id " +
         "JOIN tape_density ON tape_speed.density_id = tape_density.id " +
-        "JOIN yarn_type ON tape_length.class_yarn_id = yarn_type.yarn_id " +
+        "JOIN yarn ON tape_length.yarn_id = yarn.id " +
         "JOIN color ON tape_extrusion.color_id = color.id " +
         "JOIN additive ON tape_extrusion.additive_id = additive.id " +
         "ORDER BY density ASC";
@@ -1092,7 +1080,7 @@ async function getTapeDensity() {
         JOIN tape_length ON tape_speed.density_id = tape_length.id
         JOIN tape_density ON tape_speed.density_id = tape_density.id
 
-        JOIN yarn_type ON tape_length.class_yarn_id = yarn_type.yarn_id
+        JOIN yarn ON tape_length.yarn_id = yarn.id
 
         JOIN color ON tape_extrusion.color_id = color.id
         JOIN additive ON tape_extrusion.additive_id = additive.id
@@ -1215,7 +1203,7 @@ async function getDay(body) {
 
             JOIN tape_length ON tape_speed.tape_id = tape_length.id
 
-            JOIN yarn_type ON tape_length.class_yarn_id = yarn_type.yarn_id
+            JOIN yarn ON tape_length.yarn_id = yarn.id
 
             JOIN color ON tape_extrusion.color_id = color.id
 
@@ -1277,7 +1265,7 @@ async function getTime() {
 
             JOIN tape_length ON tape_speed.tape_id = tape_length.id
 
-            JOIN yarn_type ON tape_length.class_yarn_id = yarn_type.yarn_id
+            JOIN yarn ON tape_length.yarn_id = yarn.id
 
             JOIN color ON tape_extrusion.color_id = color.id
 
@@ -1330,7 +1318,7 @@ async function devGetTime() {
 
             JOIN Tape   ON tape_speed.tape_id = Tape.id
 
-            JOIN yarn_type ON Tape.class_yarn_id = yarn_type.yarn_id
+            JOIN yarn ON Tape.yarn_id = yarn.id
 
             JOIN color ON tape_extrusion.color_id = color.id
 
@@ -1618,7 +1606,7 @@ async function getAllTableNames() {
         "speed",
         "warp_quantity",
         "weft_quantity",
-        "yarn_type"
+        "yarn"
     ]);
 
     try {

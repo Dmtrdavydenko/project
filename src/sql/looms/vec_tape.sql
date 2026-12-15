@@ -16,13 +16,13 @@ LEFT JOIN color c
 LEFT JOIN additive a
     ON te.additive_id = a.id
 LEFT JOIN tape_length tl ON ts.density_id = tl.density_id
-LEFT JOIN yarn_type yt ON tl.class_yarn_id = yt.yarn_id
+LEFT JOIN yarn yt ON tl.yarn_id = yt.id
 ),
 
 consumption AS (
 
     SELECT
-    t.yarn_type,
+    t.yarn,
     t.density,
     t.color,
     t.additive,
@@ -48,7 +48,7 @@ consumption AS (
 
         SELECT
             l.loom_number,
-            'warp' AS yarn_type,
+            'warp' AS yarn,
 
             td.density,
             c.color,
@@ -73,8 +73,8 @@ consumption AS (
         JOIN fabric_recipe fr
             ON l.fabric_recipe_id = fr.fabric_recipe_id
 
-        JOIN yarn_type yt
-            ON fr.yarn_id = yt.yarn_id
+        JOIN yarn yt
+            ON fr.yarn_id = yt.id
            AND yt.yarn_name = 'warp'
 
         JOIN loom_machine lm
@@ -94,7 +94,7 @@ consumption AS (
 
         JOIN tape_length tl
             ON tl.density_id = td.id
-           AND tl.class_yarn_id = fr.yarn_id
+           AND tl.yarn_id = fr.yarn_id
 
         LEFT JOIN warp_quantity wq_warp
             ON fr.quantity_id = wq_warp.warp_id
@@ -115,8 +115,8 @@ consumption AS (
                 ON l2.model_of_the_loom_id = lm2.id
             JOIN fabric_recipe fr2
                 ON l2.fabric_recipe_id = fr2.fabric_recipe_id
-            JOIN yarn_type yt2
-                ON fr2.yarn_id = yt2.yarn_id
+            JOIN yarn yt2
+                ON fr2.yarn_id = yt2.id
             LEFT JOIN weft_quantity wq2
                 ON fr2.quantity_id = wq2.weft_id
             WHERE yt2.yarn_name = 'weft'
@@ -130,7 +130,7 @@ consumption AS (
 
         SELECT
             l.loom_number,
-            'weft' AS yarn_type,
+            'weft' AS yarn,
 
             td.density,
             c.color,
@@ -177,8 +177,8 @@ consumption AS (
         JOIN fabric_recipe fr
             ON l.fabric_recipe_id = fr.fabric_recipe_id
 
-        JOIN yarn_type yt
-            ON fr.yarn_id = yt.yarn_id
+        JOIN yarn yt
+            ON fr.yarn_id = yt.id
            AND yt.yarn_name = 'weft'
 
         JOIN loom_machine lm
@@ -204,7 +204,7 @@ consumption AS (
 
         JOIN tape_length tl
             ON tl.density_id = td.id
-           AND tl.class_yarn_id = fr.yarn_id
+           AND tl.yarn_id = fr.yarn_id
 
         LEFT JOIN weft_quantity wq
             ON fr.quantity_id = wq.weft_id
@@ -225,8 +225,8 @@ consumption AS (
                 ON l2.model_of_the_loom_id = lm2.id
             JOIN fabric_recipe fr2
                 ON l2.fabric_recipe_id = fr2.fabric_recipe_id
-            JOIN yarn_type yt2
-                ON fr2.yarn_id = yt2.yarn_id
+            JOIN yarn yt2
+                ON fr2.yarn_id = yt2.id
             LEFT JOIN weft_quantity wq2
                 ON fr2.quantity_id = wq2.weft_id
             WHERE yt2.yarn_name = 'weft'
@@ -237,7 +237,7 @@ consumption AS (
     ) t
 
 GROUP BY
-    t.yarn_type,
+    t.yarn,
     t.density,
     t.color,
     t.additive,
@@ -268,7 +268,7 @@ LEFT JOIN consumption c
     ON  c.density  = b.density
     AND c.color    = b.color
     AND c.additive = b.additive
-    AND c.yarn_type = b.yarn_name
+    AND c.yarn = b.yarn_name
 
 ORDER BY
     b.yarn_name,

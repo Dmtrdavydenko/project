@@ -1226,7 +1226,7 @@ class YarnInfo {
     constructor(yarn) {
         this.yarn = yarn;
     }
-    get id() { return this.yarn.yarn_id; }
+    get id() { return this.yarn.id; }
     get name() { return this.yarn.yarn_name; }
 }
 class Color {
@@ -1371,9 +1371,9 @@ async function generateForm() {
         select.addEventListener('change', function () {
             switchYarn.call(this, selectType);
         });
-        select.name = "yarn_type";
+        select.name = "yarn";
         select.appendChild(svoid());
-        (await slect("yarn_type")).rows.forEach(thread => {
+        (await slect("yarn")).rows.forEach(thread => {
             const option = document.createElement('option');
             const yarnInfo = new YarnInfo(thread);
             option.value = yarnInfo.id;
@@ -1725,7 +1725,7 @@ function generateUpdateSQL(data, update) {
             JOIN warp_quantity        waq       ON m.quantity_id =           waq.warp_id
             JOIN weft_quantity        weq       ON m.quantity_id =           weq.weft_id
 
-            JOIN yarn_type            yt        ON m.yarn_id =               yt.yarn_id
+            JOIN yarn            yt        ON m.yarn_id =               yt.id
 
             set m.${setClause}
             where ${whereClause};

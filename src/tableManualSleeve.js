@@ -78,8 +78,8 @@ export class ManualRepository {
                     fd.sleeve_density,
                     type.yarn_name,
                     CASE
-                        WHEN type.yarn_id = 1 THEN warp.warp_quantity
-                        WHEN type.yarn_id = 2 THEN weft.weft_quantity
+                        WHEN type.id = 1 THEN warp.warp_quantity
+                        WHEN type.id = 2 THEN weft.weft_quantity
                         ELSE NULL
                     END AS quantity,
                     tape_density.density AS tape_density,
@@ -94,14 +94,14 @@ export class ManualRepository {
                 JOIN sleeve_density fd ON fwd.sleeve_density_id = fd.sleeve_density_id
 
                 JOIN tape_speed               ON fr.tape_recipe_id = tape_speed.recipe_id
-                JOIN tape_length              ON (tape_speed.density_id,tape_length.class_yarn_id) = (tape_length.density_id,2)
+                JOIN tape_length              ON (tape_speed.density_id,tape_length.yarn_id) = (tape_length.density_id,2)
                 JOIN tape_density             ON tape_speed.density_id = tape_density.id
 
                 JOIN color c                  ON fr.color_id = c.id
                 JOIN additive ad              ON fr.additive_id = ad.id
                 LEFT JOIN warp_quantity warp  ON fr.quantity_id = warp.warp_id
                 LEFT JOIN weft_quantity weft  ON fr.quantity_id = weft.weft_id
-                JOIN yarn_type type           ON fr.yarn_id = type.yarn_id
+                JOIN yarn type           ON fr.yarn_id = type.id
                 ${whereClause};
                 `;
 
@@ -140,7 +140,7 @@ export class ManualRepository {
             JOIN warp_quantity waq              ON m.quantity_id =           waq.warp_id
             JOIN weft_quantity weq              ON m.quantity_id =           weq.weft_id
 
-            JOIN yarn_type yt                   ON m.yarn_id =               yt.yarn_id
+            JOIN yarn yt                   ON m.yarn_id =               yt.id
 
             set m.color_id = 1
             where type_id = 1   and
@@ -252,7 +252,7 @@ async function Usage() {
     let o = {
         type: 1,
         sleeve_width_density: 17,
-        yarn_type: 1,
+        yarn: 1,
         warp_quantity: 1,
         Thread_Parameters: 2,
         color: 1,

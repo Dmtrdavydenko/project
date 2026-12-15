@@ -1,5 +1,5 @@
 SELECT
-    t.yarn_type,
+    t.yarn,
     t.density,
     t.color,
     t.additive,
@@ -82,7 +82,7 @@ FROM (
     SELECT
         l.loom_number,
 
-        'warp' AS yarn_type,
+        'warp' AS yarn,
 
         td.density,
         c.color,
@@ -179,8 +179,8 @@ FROM (
         JOIN fabric_recipe fr2
             ON l2.fabric_recipe_id = fr2.fabric_recipe_id
 
-        JOIN yarn_type yt2
-            ON fr2.yarn_id = yt2.yarn_id
+        JOIN yarn yt2
+            ON fr2.yarn_id = yt2.id
 
         LEFT JOIN weft_quantity wq2
             ON fr2.quantity_id = wq2.weft_id
@@ -198,8 +198,8 @@ FROM (
     JOIN fabric_recipe fr
         ON l.fabric_recipe_id = fr.fabric_recipe_id
 
-    JOIN yarn_type yt
-        ON fr.yarn_id = yt.yarn_id
+    JOIN yarn yt
+        ON fr.yarn_id = yt.id
        AND yt.yarn_name = 'warp'
 
     LEFT JOIN warp_quantity wq_warp
@@ -226,7 +226,7 @@ FROM (
     SELECT
         l.loom_number,
 
-        'weft' AS yarn_type,
+        'weft' AS yarn,
 
         td.density,
         c.color,
@@ -312,8 +312,8 @@ FROM (
         JOIN fabric_recipe fr2
             ON l2.fabric_recipe_id = fr2.fabric_recipe_id
 
-        JOIN yarn_type yt2
-            ON fr2.yarn_id = yt2.yarn_id
+        JOIN yarn yt2
+            ON fr2.yarn_id = yt2.id
 
         LEFT JOIN weft_quantity wq2
             ON fr2.quantity_id = wq2.weft_id
@@ -331,8 +331,8 @@ FROM (
     JOIN fabric_recipe fr
         ON l.fabric_recipe_id = fr.fabric_recipe_id
 
-    JOIN yarn_type yt
-        ON fr.yarn_id = yt.yarn_id
+    JOIN yarn yt
+        ON fr.yarn_id = yt.id
        AND yt.yarn_name = 'weft'
 
     LEFT JOIN weft_quantity wq
@@ -359,12 +359,12 @@ FROM (
 ) t
 
 GROUP BY
-    t.yarn_type,
+    t.yarn,
     t.density,
     t.color,
     t.additive
 
 
 ORDER BY
-    t.yarn_type,
+    t.yarn,
     total_consumption_shift;

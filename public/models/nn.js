@@ -1,8 +1,8 @@
-цель ускорить вычисления с помощью webGPU
-интерфейс сети следующий
-задача написать код
-Входной вектор 64
-architecture задается при инициализации
+// цель ускорить вычисления с помощью webGPU
+// интерфейс сети следующий
+// задача написать код
+// Входной вектор 64
+// architecture задается при инициализации
 class NeuralNetwork {
     constructor(architecture, learningRate = 0.1) {
         this.architecture = architecture;

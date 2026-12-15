@@ -575,7 +575,7 @@ function renderHighlight() {
 
     //rememberInput(input);
 
-    //testMyMet(input);
+    testMyMet(input);
 
 
     Object.entries(keywordGroups).forEach(([className, words]) => {
@@ -683,8 +683,7 @@ textArea.addEventListener('input', renderHighlight);
 
 textArea.addEventListener('keydown', (event) => {
 
-    const items =
-        suggestions.querySelectorAll('.suggestion');
+    const items = suggestions.querySelectorAll('.suggestion');
 
 
     if (!items.length) {
