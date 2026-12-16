@@ -24,7 +24,7 @@ consumption AS (
     SELECT
     t.yarn,
     t.density,
-    t.color,
+    t.color_name,
     t.additive_name,
     t.tape_length,
 
@@ -239,7 +239,7 @@ consumption AS (
 GROUP BY
     t.yarn,
     t.density,
-    t.color,
+    t.color_name,
     t.additive_name,
     t.tape_length
 )

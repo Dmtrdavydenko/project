@@ -1,7 +1,7 @@
 SELECT
     t.yarn,
     t.density,
-    t.color,
+    t.color_name,
     t.additive_name,
 
     COUNT(*) AS positions_count,
@@ -361,7 +361,7 @@ FROM (
 GROUP BY
     t.yarn,
     t.density,
-    t.color,
+    t.color_name,
     t.additive_name
 
 
