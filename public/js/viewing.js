@@ -293,7 +293,7 @@ const Time = new DataTape("https://abworktime.up.railway.app/app");
     //        "additive": "нет"
     //    }
     //]
-    //option.textContent = `${tape.density} ${item.additive === "нет" ? item.color : item.additive}`;
+    //option.textContent = `${tape.density} ${item.additive_name === "нет" ? item.color : item.additive_name}`;
 
 
 
@@ -309,7 +309,7 @@ const Time = new DataTape("https://abworktime.up.railway.app/app");
     //} else {
     //    console.log(`Индекс ${i}: Основа (warp) - task_length: ${item.task_length}, length: ${item.length}`);
     //}
-    //const schedule = task[0].map(item => ({ time: item.time_milliseconds, name: `${item.type} ${item.density} ${item.additive === "нет" ? item.color : item.additive}` }));
+    //const schedule = task[0].map(item => ({ time: item.time_milliseconds, name: `${item.type} ${item.density} ${item.additive_name === "нет" ? item.color : item.additive_name}` }));
     let intervalSecondsJob = [0];
 
 
@@ -325,7 +325,7 @@ const Time = new DataTape("https://abworktime.up.railway.app/app");
 
     const schedule = task[0].map(item => {
         const warp_or_weft = Math.abs(item.task_length - item.length) <= 450 ? item.type : 'основа';
-        const nameAdd = item.additive === "нет" ? item.color : item.additive;
+        const nameAdd = item.additive_name === "нет" ? item.color : item.additive_name;
 
         const totalMs = item.task_milliseconds + leftoverMs;
         const fullMinutes = Math.floor(totalMs / 60000);

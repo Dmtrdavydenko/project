@@ -1705,7 +1705,7 @@ localSpace.getThreads = [
             option.value = tape.id;
 
             //option.textContent = `${tape.color}`;
-            option.textContent = `${tape.density} ${tape.additive === "нет" ? tape.color : tape.additive}`;
+            option.textContent = `${tape.density} ${tape.additive_name === "нет" ? tape.color : tape.additive_name}`;
             select.append(option);
         });
         return select;
@@ -1864,7 +1864,7 @@ localSpace.getThreads = [
         {
             "loom_id": 1,
             "loom_number": 1,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 35,
             "sleeve_width": 150,
             "sleeve_density": 110,
@@ -1879,7 +1879,7 @@ localSpace.getThreads = [
         {
             "loom_id": 1,
             "loom_number": 1,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 35,
             "sleeve_width": 150,
             "sleeve_density": 110,
@@ -1894,7 +1894,7 @@ localSpace.getThreads = [
         {
             "loom_id": 2,
             "loom_number": 2,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 16,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -1909,7 +1909,7 @@ localSpace.getThreads = [
         {
             "loom_id": 2,
             "loom_number": 2,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 16,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -1924,7 +1924,7 @@ localSpace.getThreads = [
         {
             "loom_id": 3,
             "loom_number": 3,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -1939,7 +1939,7 @@ localSpace.getThreads = [
         {
             "loom_id": 3,
             "loom_number": 3,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -1954,7 +1954,7 @@ localSpace.getThreads = [
         {
             "loom_id": 4,
             "loom_number": 4,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -1969,7 +1969,7 @@ localSpace.getThreads = [
         {
             "loom_id": 4,
             "loom_number": 4,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -1984,7 +1984,7 @@ localSpace.getThreads = [
         {
             "loom_id": 5,
             "loom_number": 5,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 7,
             "sleeve_width": 42,
             "sleeve_density": 68,
@@ -1999,7 +1999,7 @@ localSpace.getThreads = [
         {
             "loom_id": 5,
             "loom_number": 5,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 7,
             "sleeve_width": 42,
             "sleeve_density": 68,
@@ -2014,7 +2014,7 @@ localSpace.getThreads = [
         {
             "loom_id": 6,
             "loom_number": 6,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 11,
             "sleeve_width": 50,
             "sleeve_density": 60,
@@ -2029,7 +2029,7 @@ localSpace.getThreads = [
         {
             "loom_id": 6,
             "loom_number": 6,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 11,
             "sleeve_width": 50,
             "sleeve_density": 60,
@@ -2044,7 +2044,7 @@ localSpace.getThreads = [
         {
             "loom_id": 7,
             "loom_number": 7,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -2059,7 +2059,7 @@ localSpace.getThreads = [
         {
             "loom_id": 7,
             "loom_number": 7,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -2074,7 +2074,7 @@ localSpace.getThreads = [
         {
             "loom_id": 8,
             "loom_number": 8,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 36,
             "sleeve_width": 160,
             "sleeve_density": 180,
@@ -2089,7 +2089,7 @@ localSpace.getThreads = [
         {
             "loom_id": 8,
             "loom_number": 8,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 36,
             "sleeve_width": 160,
             "sleeve_density": 180,
@@ -2104,7 +2104,7 @@ localSpace.getThreads = [
         {
             "loom_id": 9,
             "loom_number": 9,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 1,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2119,7 +2119,7 @@ localSpace.getThreads = [
         {
             "loom_id": 9,
             "loom_number": 9,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 1,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2134,7 +2134,7 @@ localSpace.getThreads = [
         {
             "loom_id": 10,
             "loom_number": 10,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 34,
             "sleeve_width": 150,
             "sleeve_density": 85,
@@ -2149,7 +2149,7 @@ localSpace.getThreads = [
         {
             "loom_id": 10,
             "loom_number": 10,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 34,
             "sleeve_width": 150,
             "sleeve_density": 85,
@@ -2164,7 +2164,7 @@ localSpace.getThreads = [
         {
             "loom_id": 11,
             "loom_number": 11,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 17,
             "sleeve_width": 50,
             "sleeve_density": 72,
@@ -2179,7 +2179,7 @@ localSpace.getThreads = [
         {
             "loom_id": 11,
             "loom_number": 11,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 17,
             "sleeve_width": 50,
             "sleeve_density": 72,
@@ -2194,7 +2194,7 @@ localSpace.getThreads = [
         {
             "loom_id": 12,
             "loom_number": 12,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 44,
             "sleeve_width": 56,
             "sleeve_density": 67,
@@ -2209,7 +2209,7 @@ localSpace.getThreads = [
         {
             "loom_id": 12,
             "loom_number": 12,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 44,
             "sleeve_width": 56,
             "sleeve_density": 67,
@@ -2224,7 +2224,7 @@ localSpace.getThreads = [
         {
             "loom_id": 12,
             "loom_number": 12,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 44,
             "sleeve_width": 56,
             "sleeve_density": 67,
@@ -2239,7 +2239,7 @@ localSpace.getThreads = [
         {
             "loom_id": 13,
             "loom_number": 13,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -2254,7 +2254,7 @@ localSpace.getThreads = [
         {
             "loom_id": 13,
             "loom_number": 13,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -2269,7 +2269,7 @@ localSpace.getThreads = [
         {
             "loom_id": 14,
             "loom_number": 14,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 37,
             "sleeve_width": 190,
             "sleeve_density": 160,
@@ -2284,7 +2284,7 @@ localSpace.getThreads = [
         {
             "loom_id": 14,
             "loom_number": 14,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 37,
             "sleeve_width": 190,
             "sleeve_density": 160,
@@ -2299,7 +2299,7 @@ localSpace.getThreads = [
         {
             "loom_id": 15,
             "loom_number": 15,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 10,
             "sleeve_width": 47,
             "sleeve_density": 75,
@@ -2314,7 +2314,7 @@ localSpace.getThreads = [
         {
             "loom_id": 15,
             "loom_number": 15,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 10,
             "sleeve_width": 47,
             "sleeve_density": 75,
@@ -2329,7 +2329,7 @@ localSpace.getThreads = [
         {
             "loom_id": 16,
             "loom_number": 16,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 43,
             "sleeve_width": 56,
             "sleeve_density": 60,
@@ -2344,7 +2344,7 @@ localSpace.getThreads = [
         {
             "loom_id": 16,
             "loom_number": 16,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 43,
             "sleeve_width": 56,
             "sleeve_density": 60,
@@ -2359,7 +2359,7 @@ localSpace.getThreads = [
         {
             "loom_id": 17,
             "loom_number": 17,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -2374,7 +2374,7 @@ localSpace.getThreads = [
         {
             "loom_id": 17,
             "loom_number": 17,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -2389,7 +2389,7 @@ localSpace.getThreads = [
         {
             "loom_id": 18,
             "loom_number": 18,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 1,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2404,7 +2404,7 @@ localSpace.getThreads = [
         {
             "loom_id": 18,
             "loom_number": 18,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 1,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2419,7 +2419,7 @@ localSpace.getThreads = [
         {
             "loom_id": 19,
             "loom_number": 19,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 1,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2434,7 +2434,7 @@ localSpace.getThreads = [
         {
             "loom_id": 19,
             "loom_number": 19,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 1,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2449,7 +2449,7 @@ localSpace.getThreads = [
         {
             "loom_id": 20,
             "loom_number": 20,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 42,
             "sleeve_width": 55,
             "sleeve_density": 64,
@@ -2464,7 +2464,7 @@ localSpace.getThreads = [
         {
             "loom_id": 20,
             "loom_number": 20,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 42,
             "sleeve_width": 55,
             "sleeve_density": 64,
@@ -2479,7 +2479,7 @@ localSpace.getThreads = [
         {
             "loom_id": 21,
             "loom_number": 21,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -2494,7 +2494,7 @@ localSpace.getThreads = [
         {
             "loom_id": 21,
             "loom_number": 21,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -2509,7 +2509,7 @@ localSpace.getThreads = [
         {
             "loom_id": 22,
             "loom_number": 22,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 16,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2524,7 +2524,7 @@ localSpace.getThreads = [
         {
             "loom_id": 22,
             "loom_number": 22,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 16,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2539,7 +2539,7 @@ localSpace.getThreads = [
         {
             "loom_id": 23,
             "loom_number": 23,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -2554,7 +2554,7 @@ localSpace.getThreads = [
         {
             "loom_id": 23,
             "loom_number": 23,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -2569,7 +2569,7 @@ localSpace.getThreads = [
         {
             "loom_id": 24,
             "loom_number": 24,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -2584,7 +2584,7 @@ localSpace.getThreads = [
         {
             "loom_id": 24,
             "loom_number": 24,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -2599,7 +2599,7 @@ localSpace.getThreads = [
         {
             "loom_id": 25,
             "loom_number": 25,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -2614,7 +2614,7 @@ localSpace.getThreads = [
         {
             "loom_id": 25,
             "loom_number": 25,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -2629,7 +2629,7 @@ localSpace.getThreads = [
         {
             "loom_id": 26,
             "loom_number": 26,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 10,
             "sleeve_width": 47,
             "sleeve_density": 75,
@@ -2644,7 +2644,7 @@ localSpace.getThreads = [
         {
             "loom_id": 26,
             "loom_number": 26,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 10,
             "sleeve_width": 47,
             "sleeve_density": 75,
@@ -2659,7 +2659,7 @@ localSpace.getThreads = [
         {
             "loom_id": 27,
             "loom_number": 27,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 35,
             "sleeve_width": 150,
             "sleeve_density": 110,
@@ -2674,7 +2674,7 @@ localSpace.getThreads = [
         {
             "loom_id": 27,
             "loom_number": 27,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 35,
             "sleeve_width": 150,
             "sleeve_density": 110,
@@ -2689,7 +2689,7 @@ localSpace.getThreads = [
         {
             "loom_id": 28,
             "loom_number": 28,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 14,
             "sleeve_width": 50,
             "sleeve_density": 63,
@@ -2704,7 +2704,7 @@ localSpace.getThreads = [
         {
             "loom_id": 28,
             "loom_number": 28,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 14,
             "sleeve_width": 50,
             "sleeve_density": 63,
@@ -2719,7 +2719,7 @@ localSpace.getThreads = [
         {
             "loom_id": 28,
             "loom_number": 28,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 14,
             "sleeve_width": 50,
             "sleeve_density": 63,
@@ -2734,7 +2734,7 @@ localSpace.getThreads = [
         {
             "loom_id": 29,
             "loom_number": 29,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 1,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2749,7 +2749,7 @@ localSpace.getThreads = [
         {
             "loom_id": 29,
             "loom_number": 29,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 1,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2764,7 +2764,7 @@ localSpace.getThreads = [
         {
             "loom_id": 30,
             "loom_number": 30,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 16,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2779,7 +2779,7 @@ localSpace.getThreads = [
         {
             "loom_id": 30,
             "loom_number": 30,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 16,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -2794,7 +2794,7 @@ localSpace.getThreads = [
         {
             "loom_id": 31,
             "loom_number": 31,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 11,
             "sleeve_width": 50,
             "sleeve_density": 60,
@@ -2809,7 +2809,7 @@ localSpace.getThreads = [
         {
             "loom_id": 31,
             "loom_number": 31,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 11,
             "sleeve_width": 50,
             "sleeve_density": 60,
@@ -2824,7 +2824,7 @@ localSpace.getThreads = [
         {
             "loom_id": 32,
             "loom_number": 32,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 5,
             "sleeve_width": 40,
             "sleeve_density": 60,
@@ -2839,7 +2839,7 @@ localSpace.getThreads = [
         {
             "loom_id": 32,
             "loom_number": 32,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 5,
             "sleeve_width": 40,
             "sleeve_density": 60,
@@ -2854,7 +2854,7 @@ localSpace.getThreads = [
         {
             "loom_id": 33,
             "loom_number": 33,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -2869,7 +2869,7 @@ localSpace.getThreads = [
         {
             "loom_id": 33,
             "loom_number": 33,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -2884,7 +2884,7 @@ localSpace.getThreads = [
         {
             "loom_id": 34,
             "loom_number": 34,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 7,
             "sleeve_width": 42,
             "sleeve_density": 68,
@@ -2899,7 +2899,7 @@ localSpace.getThreads = [
         {
             "loom_id": 34,
             "loom_number": 34,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 7,
             "sleeve_width": 42,
             "sleeve_density": 68,
@@ -2914,7 +2914,7 @@ localSpace.getThreads = [
         {
             "loom_id": 35,
             "loom_number": 35,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 35,
             "sleeve_width": 150,
             "sleeve_density": 110,
@@ -2929,7 +2929,7 @@ localSpace.getThreads = [
         {
             "loom_id": 35,
             "loom_number": 35,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 35,
             "sleeve_width": 150,
             "sleeve_density": 110,
@@ -2944,7 +2944,7 @@ localSpace.getThreads = [
         {
             "loom_id": 36,
             "loom_number": 36,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 36,
             "sleeve_width": 160,
             "sleeve_density": 180,
@@ -2959,7 +2959,7 @@ localSpace.getThreads = [
         {
             "loom_id": 36,
             "loom_number": 36,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 36,
             "sleeve_width": 160,
             "sleeve_density": 180,
@@ -2974,7 +2974,7 @@ localSpace.getThreads = [
         {
             "loom_id": 37,
             "loom_number": 37,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -2989,7 +2989,7 @@ localSpace.getThreads = [
         {
             "loom_id": 37,
             "loom_number": 37,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -3004,7 +3004,7 @@ localSpace.getThreads = [
         {
             "loom_id": 38,
             "loom_number": 38,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 11,
             "sleeve_width": 50,
             "sleeve_density": 60,
@@ -3019,7 +3019,7 @@ localSpace.getThreads = [
         {
             "loom_id": 38,
             "loom_number": 38,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 11,
             "sleeve_width": 50,
             "sleeve_density": 60,
@@ -3034,7 +3034,7 @@ localSpace.getThreads = [
         {
             "loom_id": 39,
             "loom_number": 39,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3049,7 +3049,7 @@ localSpace.getThreads = [
         {
             "loom_id": 39,
             "loom_number": 39,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3064,7 +3064,7 @@ localSpace.getThreads = [
         {
             "loom_id": 40,
             "loom_number": 40,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -3079,7 +3079,7 @@ localSpace.getThreads = [
         {
             "loom_id": 40,
             "loom_number": 40,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -3094,7 +3094,7 @@ localSpace.getThreads = [
         {
             "loom_id": 41,
             "loom_number": 41,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 37,
             "sleeve_width": 190,
             "sleeve_density": 160,
@@ -3109,7 +3109,7 @@ localSpace.getThreads = [
         {
             "loom_id": 41,
             "loom_number": 41,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 37,
             "sleeve_width": 190,
             "sleeve_density": 160,
@@ -3124,7 +3124,7 @@ localSpace.getThreads = [
         {
             "loom_id": 42,
             "loom_number": 42,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -3139,7 +3139,7 @@ localSpace.getThreads = [
         {
             "loom_id": 42,
             "loom_number": 42,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -3154,7 +3154,7 @@ localSpace.getThreads = [
         {
             "loom_id": 43,
             "loom_number": 43,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 8,
             "sleeve_width": 45,
             "sleeve_density": 60,
@@ -3169,7 +3169,7 @@ localSpace.getThreads = [
         {
             "loom_id": 43,
             "loom_number": 43,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 8,
             "sleeve_width": 45,
             "sleeve_density": 60,
@@ -3184,7 +3184,7 @@ localSpace.getThreads = [
         {
             "loom_id": 44,
             "loom_number": 44,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3199,7 +3199,7 @@ localSpace.getThreads = [
         {
             "loom_id": 44,
             "loom_number": 44,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3214,7 +3214,7 @@ localSpace.getThreads = [
         {
             "loom_id": 45,
             "loom_number": 45,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 11,
             "sleeve_width": 50,
             "sleeve_density": 60,
@@ -3229,7 +3229,7 @@ localSpace.getThreads = [
         {
             "loom_id": 45,
             "loom_number": 45,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 11,
             "sleeve_width": 50,
             "sleeve_density": 60,
@@ -3244,7 +3244,7 @@ localSpace.getThreads = [
         {
             "loom_id": 46,
             "loom_number": 46,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 16,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -3259,7 +3259,7 @@ localSpace.getThreads = [
         {
             "loom_id": 46,
             "loom_number": 46,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 16,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -3274,7 +3274,7 @@ localSpace.getThreads = [
         {
             "loom_id": 47,
             "loom_number": 47,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 35,
             "sleeve_width": 150,
             "sleeve_density": 110,
@@ -3289,7 +3289,7 @@ localSpace.getThreads = [
         {
             "loom_id": 47,
             "loom_number": 47,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 35,
             "sleeve_width": 150,
             "sleeve_density": 110,
@@ -3304,7 +3304,7 @@ localSpace.getThreads = [
         {
             "loom_id": 48,
             "loom_number": 48,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3319,7 +3319,7 @@ localSpace.getThreads = [
         {
             "loom_id": 48,
             "loom_number": 48,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3334,7 +3334,7 @@ localSpace.getThreads = [
         {
             "loom_id": 49,
             "loom_number": 49,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -3349,7 +3349,7 @@ localSpace.getThreads = [
         {
             "loom_id": 49,
             "loom_number": 49,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -3364,7 +3364,7 @@ localSpace.getThreads = [
         {
             "loom_id": 50,
             "loom_number": 50,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 45,
             "sleeve_width": 60,
             "sleeve_density": 70,
@@ -3379,7 +3379,7 @@ localSpace.getThreads = [
         {
             "loom_id": 50,
             "loom_number": 50,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 45,
             "sleeve_width": 60,
             "sleeve_density": 70,
@@ -3394,7 +3394,7 @@ localSpace.getThreads = [
         {
             "loom_id": 51,
             "loom_number": 51,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 38,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -3409,7 +3409,7 @@ localSpace.getThreads = [
         {
             "loom_id": 51,
             "loom_number": 51,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 38,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -3424,7 +3424,7 @@ localSpace.getThreads = [
         {
             "loom_id": 52,
             "loom_number": 52,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3439,7 +3439,7 @@ localSpace.getThreads = [
         {
             "loom_id": 52,
             "loom_number": 52,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3454,7 +3454,7 @@ localSpace.getThreads = [
         {
             "loom_id": 53,
             "loom_number": 53,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -3469,7 +3469,7 @@ localSpace.getThreads = [
         {
             "loom_id": 53,
             "loom_number": 53,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -3484,7 +3484,7 @@ localSpace.getThreads = [
         {
             "loom_id": 54,
             "loom_number": 54,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 16,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -3499,7 +3499,7 @@ localSpace.getThreads = [
         {
             "loom_id": 54,
             "loom_number": 54,
-            "model_of_the_loom_id": 7,
+            "machine_loom_id": 7,
             "fabric_recipe_id": 16,
             "sleeve_width": 50,
             "sleeve_density": 65,
@@ -3514,7 +3514,7 @@ localSpace.getThreads = [
         {
             "loom_id": 55,
             "loom_number": 55,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -3529,7 +3529,7 @@ localSpace.getThreads = [
         {
             "loom_id": 55,
             "loom_number": 55,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -3544,7 +3544,7 @@ localSpace.getThreads = [
         {
             "loom_id": 56,
             "loom_number": 56,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 7,
             "sleeve_width": 42,
             "sleeve_density": 68,
@@ -3559,7 +3559,7 @@ localSpace.getThreads = [
         {
             "loom_id": 56,
             "loom_number": 56,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 7,
             "sleeve_width": 42,
             "sleeve_density": 68,
@@ -3574,7 +3574,7 @@ localSpace.getThreads = [
         {
             "loom_id": 57,
             "loom_number": 57,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3589,7 +3589,7 @@ localSpace.getThreads = [
         {
             "loom_id": 57,
             "loom_number": 57,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3604,7 +3604,7 @@ localSpace.getThreads = [
         {
             "loom_id": 58,
             "loom_number": 58,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 7,
             "sleeve_width": 42,
             "sleeve_density": 68,
@@ -3619,7 +3619,7 @@ localSpace.getThreads = [
         {
             "loom_id": 58,
             "loom_number": 58,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 7,
             "sleeve_width": 42,
             "sleeve_density": 68,
@@ -3634,7 +3634,7 @@ localSpace.getThreads = [
         {
             "loom_id": 59,
             "loom_number": 59,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 34,
             "sleeve_width": 150,
             "sleeve_density": 85,
@@ -3649,7 +3649,7 @@ localSpace.getThreads = [
         {
             "loom_id": 59,
             "loom_number": 59,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 34,
             "sleeve_width": 150,
             "sleeve_density": 85,
@@ -3664,7 +3664,7 @@ localSpace.getThreads = [
         {
             "loom_id": 60,
             "loom_number": 60,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -3679,7 +3679,7 @@ localSpace.getThreads = [
         {
             "loom_id": 60,
             "loom_number": 60,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 6,
             "sleeve_width": 40,
             "sleeve_density": 65,
@@ -3694,7 +3694,7 @@ localSpace.getThreads = [
         {
             "loom_id": 61,
             "loom_number": 61,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 14,
             "sleeve_width": 50,
             "sleeve_density": 63,
@@ -3709,7 +3709,7 @@ localSpace.getThreads = [
         {
             "loom_id": 61,
             "loom_number": 61,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 14,
             "sleeve_width": 50,
             "sleeve_density": 63,
@@ -3724,7 +3724,7 @@ localSpace.getThreads = [
         {
             "loom_id": 61,
             "loom_number": 61,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 14,
             "sleeve_width": 50,
             "sleeve_density": 63,
@@ -3739,7 +3739,7 @@ localSpace.getThreads = [
         {
             "loom_id": 62,
             "loom_number": 62,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -3754,7 +3754,7 @@ localSpace.getThreads = [
         {
             "loom_id": 62,
             "loom_number": 62,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 3,
             "sleeve_width": 36,
             "sleeve_density": 65,
@@ -3769,7 +3769,7 @@ localSpace.getThreads = [
         {
             "loom_id": 63,
             "loom_number": 63,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 7,
             "sleeve_width": 42,
             "sleeve_density": 68,
@@ -3784,7 +3784,7 @@ localSpace.getThreads = [
         {
             "loom_id": 63,
             "loom_number": 63,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 7,
             "sleeve_width": 42,
             "sleeve_density": 68,
@@ -3799,7 +3799,7 @@ localSpace.getThreads = [
         {
             "loom_id": 64,
             "loom_number": 64,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 21,
             "sleeve_width": 54,
             "sleeve_density": 80,
@@ -3814,7 +3814,7 @@ localSpace.getThreads = [
         {
             "loom_id": 64,
             "loom_number": 64,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 21,
             "sleeve_width": 54,
             "sleeve_density": 80,
@@ -3829,7 +3829,7 @@ localSpace.getThreads = [
         {
             "loom_id": 65,
             "loom_number": 65,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 21,
             "sleeve_width": 54,
             "sleeve_density": 80,
@@ -3844,7 +3844,7 @@ localSpace.getThreads = [
         {
             "loom_id": 65,
             "loom_number": 65,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 21,
             "sleeve_width": 54,
             "sleeve_density": 80,
@@ -3859,7 +3859,7 @@ localSpace.getThreads = [
         {
             "loom_id": 66,
             "loom_number": 66,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 21,
             "sleeve_width": 54,
             "sleeve_density": 80,
@@ -3874,7 +3874,7 @@ localSpace.getThreads = [
         {
             "loom_id": 66,
             "loom_number": 66,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 21,
             "sleeve_width": 54,
             "sleeve_density": 80,
@@ -3889,7 +3889,7 @@ localSpace.getThreads = [
         {
             "loom_id": 67,
             "loom_number": 67,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3904,7 +3904,7 @@ localSpace.getThreads = [
         {
             "loom_id": 67,
             "loom_number": 67,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3919,7 +3919,7 @@ localSpace.getThreads = [
         {
             "loom_id": 68,
             "loom_number": 68,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3934,7 +3934,7 @@ localSpace.getThreads = [
         {
             "loom_id": 68,
             "loom_number": 68,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3949,7 +3949,7 @@ localSpace.getThreads = [
         {
             "loom_id": 69,
             "loom_number": 69,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 10,
             "sleeve_width": 47,
             "sleeve_density": 75,
@@ -3964,7 +3964,7 @@ localSpace.getThreads = [
         {
             "loom_id": 69,
             "loom_number": 69,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 10,
             "sleeve_width": 47,
             "sleeve_density": 75,
@@ -3979,7 +3979,7 @@ localSpace.getThreads = [
         {
             "loom_id": 70,
             "loom_number": 70,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -3994,7 +3994,7 @@ localSpace.getThreads = [
         {
             "loom_id": 70,
             "loom_number": 70,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -4009,7 +4009,7 @@ localSpace.getThreads = [
         {
             "loom_id": 71,
             "loom_number": 71,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -4024,7 +4024,7 @@ localSpace.getThreads = [
         {
             "loom_id": 71,
             "loom_number": 71,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -4039,7 +4039,7 @@ localSpace.getThreads = [
         {
             "loom_id": 72,
             "loom_number": 72,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -4054,7 +4054,7 @@ localSpace.getThreads = [
         {
             "loom_id": 72,
             "loom_number": 72,
-            "model_of_the_loom_id": 5,
+            "machine_loom_id": 5,
             "fabric_recipe_id": 4,
             "sleeve_width": 39,
             "sleeve_density": 68,
@@ -4069,7 +4069,7 @@ localSpace.getThreads = [
         {
             "loom_id": 73,
             "loom_number": 87,
-            "model_of_the_loom_id": 9,
+            "machine_loom_id": 9,
             "fabric_recipe_id": 22,
             "sleeve_width": 55,
             "sleeve_density": 66,
@@ -4084,7 +4084,7 @@ localSpace.getThreads = [
         {
             "loom_id": 73,
             "loom_number": 87,
-            "model_of_the_loom_id": 9,
+            "machine_loom_id": 9,
             "fabric_recipe_id": 22,
             "sleeve_width": 55,
             "sleeve_density": 66,
@@ -4099,7 +4099,7 @@ localSpace.getThreads = [
         {
             "loom_id": 74,
             "loom_number": 88,
-            "model_of_the_loom_id": 9,
+            "machine_loom_id": 9,
             "fabric_recipe_id": 40,
             "sleeve_width": 48,
             "sleeve_density": 67,
@@ -4114,7 +4114,7 @@ localSpace.getThreads = [
         {
             "loom_id": 74,
             "loom_number": 88,
-            "model_of_the_loom_id": 9,
+            "machine_loom_id": 9,
             "fabric_recipe_id": 40,
             "sleeve_width": 48,
             "sleeve_density": 67,
@@ -4129,7 +4129,7 @@ localSpace.getThreads = [
         {
             "loom_id": 75,
             "loom_number": 89,
-            "model_of_the_loom_id": 9,
+            "machine_loom_id": 9,
             "fabric_recipe_id": 39,
             "sleeve_width": 38,
             "sleeve_density": 75,
@@ -4144,7 +4144,7 @@ localSpace.getThreads = [
         {
             "loom_id": 75,
             "loom_number": 89,
-            "model_of_the_loom_id": 9,
+            "machine_loom_id": 9,
             "fabric_recipe_id": 39,
             "sleeve_width": 38,
             "sleeve_density": 75,
@@ -4159,7 +4159,7 @@ localSpace.getThreads = [
         {
             "loom_id": 76,
             "loom_number": 90,
-            "model_of_the_loom_id": 8,
+            "machine_loom_id": 8,
             "fabric_recipe_id": 39,
             "sleeve_width": 38,
             "sleeve_density": 75,
@@ -4174,7 +4174,7 @@ localSpace.getThreads = [
         {
             "loom_id": 76,
             "loom_number": 90,
-            "model_of_the_loom_id": 8,
+            "machine_loom_id": 8,
             "fabric_recipe_id": 39,
             "sleeve_width": 38,
             "sleeve_density": 75,
@@ -4189,7 +4189,7 @@ localSpace.getThreads = [
         {
             "loom_id": 77,
             "loom_number": 91,
-            "model_of_the_loom_id": 8,
+            "machine_loom_id": 8,
             "fabric_recipe_id": 26,
             "sleeve_width": 60,
             "sleeve_density": 60,
@@ -4204,7 +4204,7 @@ localSpace.getThreads = [
         {
             "loom_id": 77,
             "loom_number": 91,
-            "model_of_the_loom_id": 8,
+            "machine_loom_id": 8,
             "fabric_recipe_id": 26,
             "sleeve_width": 60,
             "sleeve_density": 60,
@@ -4219,7 +4219,7 @@ localSpace.getThreads = [
         {
             "loom_id": 78,
             "loom_number": 92,
-            "model_of_the_loom_id": 10,
+            "machine_loom_id": 10,
             "fabric_recipe_id": 33,
             "sleeve_width": 128,
             "sleeve_density": 110,
@@ -4234,7 +4234,7 @@ localSpace.getThreads = [
         {
             "loom_id": 78,
             "loom_number": 92,
-            "model_of_the_loom_id": 10,
+            "machine_loom_id": 10,
             "fabric_recipe_id": 33,
             "sleeve_width": 128,
             "sleeve_density": 110,
@@ -4249,7 +4249,7 @@ localSpace.getThreads = [
         {
             "loom_id": 79,
             "loom_number": 93,
-            "model_of_the_loom_id": 10,
+            "machine_loom_id": 10,
             "fabric_recipe_id": 24,
             "sleeve_width": 56,
             "sleeve_density": 62,
@@ -4264,7 +4264,7 @@ localSpace.getThreads = [
         {
             "loom_id": 79,
             "loom_number": 93,
-            "model_of_the_loom_id": 10,
+            "machine_loom_id": 10,
             "fabric_recipe_id": 24,
             "sleeve_width": 56,
             "sleeve_density": 62,
@@ -4279,7 +4279,7 @@ localSpace.getThreads = [
         {
             "loom_id": 80,
             "loom_number": 94,
-            "model_of_the_loom_id": 1,
+            "machine_loom_id": 1,
             "fabric_recipe_id": 41,
             "sleeve_width": 50,
             "sleeve_density": 70,
@@ -4294,7 +4294,7 @@ localSpace.getThreads = [
         {
             "loom_id": 80,
             "loom_number": 94,
-            "model_of_the_loom_id": 1,
+            "machine_loom_id": 1,
             "fabric_recipe_id": 41,
             "sleeve_width": 50,
             "sleeve_density": 70,
@@ -4309,7 +4309,7 @@ localSpace.getThreads = [
         {
             "loom_id": 81,
             "loom_number": 95,
-            "model_of_the_loom_id": 2,
+            "machine_loom_id": 2,
             "fabric_recipe_id": 26,
             "sleeve_width": 60,
             "sleeve_density": 60,
@@ -4324,7 +4324,7 @@ localSpace.getThreads = [
         {
             "loom_id": 81,
             "loom_number": 95,
-            "model_of_the_loom_id": 2,
+            "machine_loom_id": 2,
             "fabric_recipe_id": 26,
             "sleeve_width": 60,
             "sleeve_density": 60,
@@ -4339,7 +4339,7 @@ localSpace.getThreads = [
         {
             "loom_id": 82,
             "loom_number": 96,
-            "model_of_the_loom_id": 2,
+            "machine_loom_id": 2,
             "fabric_recipe_id": 30,
             "sleeve_width": 100,
             "sleeve_density": 75,
@@ -4354,7 +4354,7 @@ localSpace.getThreads = [
         {
             "loom_id": 82,
             "loom_number": 96,
-            "model_of_the_loom_id": 2,
+            "machine_loom_id": 2,
             "fabric_recipe_id": 30,
             "sleeve_width": 100,
             "sleeve_density": 75,
@@ -4369,7 +4369,7 @@ localSpace.getThreads = [
         {
             "loom_id": 83,
             "loom_number": 97,
-            "model_of_the_loom_id": 3,
+            "machine_loom_id": 3,
             "fabric_recipe_id": 33,
             "sleeve_width": 128,
             "sleeve_density": 110,
@@ -4384,7 +4384,7 @@ localSpace.getThreads = [
         {
             "loom_id": 83,
             "loom_number": 97,
-            "model_of_the_loom_id": 3,
+            "machine_loom_id": 3,
             "fabric_recipe_id": 33,
             "sleeve_width": 128,
             "sleeve_density": 110,
@@ -4399,7 +4399,7 @@ localSpace.getThreads = [
         {
             "loom_id": 84,
             "loom_number": 98,
-            "model_of_the_loom_id": 3,
+            "machine_loom_id": 3,
             "fabric_recipe_id": 33,
             "sleeve_width": 128,
             "sleeve_density": 110,
@@ -4414,7 +4414,7 @@ localSpace.getThreads = [
         {
             "loom_id": 84,
             "loom_number": 98,
-            "model_of_the_loom_id": 3,
+            "machine_loom_id": 3,
             "fabric_recipe_id": 33,
             "sleeve_width": 128,
             "sleeve_density": 110,
@@ -4429,7 +4429,7 @@ localSpace.getThreads = [
         {
             "loom_id": 85,
             "loom_number": 99,
-            "model_of_the_loom_id": 3,
+            "machine_loom_id": 3,
             "fabric_recipe_id": 33,
             "sleeve_width": 128,
             "sleeve_density": 110,
@@ -4444,7 +4444,7 @@ localSpace.getThreads = [
         {
             "loom_id": 85,
             "loom_number": 99,
-            "model_of_the_loom_id": 3,
+            "machine_loom_id": 3,
             "fabric_recipe_id": 33,
             "sleeve_width": 128,
             "sleeve_density": 110,

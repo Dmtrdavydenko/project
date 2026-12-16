@@ -9,8 +9,8 @@ SELECT
         WHEN type.id = 2 THEN weft.weft_quantity
         ELSE NULL
     END AS quantity,
-    c.color,
-    ad.additive
+    c.color_name,
+    ad.additive_name
 
 FROM fabric_recipe fr
 JOIN fabric_wd f                 ON fr.fabric_wd_id = f.fabric_wd_id
@@ -32,7 +32,7 @@ ORDER BY
 fw.sleeve_width,
 fd.sleeve_density,
 tape_density,
-c.color,
-ad.additive,
+c.color_name,
+ad.additive_name,
 fr.fabric_recipe_id,
 type.yarn_name DESC

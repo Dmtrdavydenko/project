@@ -551,7 +551,7 @@ async function getTable() {
 }
 let dev = [];
 function myfilter(arr) {
-    const filteredThreadType = arr.filter(item => item.yarn_name === "warp" && item.thread_density === 78 && item.color === "белая" && item.additive === "нет");
+    const filteredThreadType = arr.filter(item => item.yarn_name === "warp" && item.thread_density === 78 && item.color === "белая" && item.additive_name === "нет");
     const sum = filteredThreadType.reduce((sum, current) => sum + +current.quantity, 0);
     dev = filteredThreadType;
     console.log(filteredThreadType);
@@ -732,7 +732,7 @@ async function loadTable() {
         if (selectTableName.value === "tape_length") {
             formContainer.appendChild(renderForm(result.k));
         }
-        if (selectTableName.value === "looms") {
+        if (selectTableName.value === "loom") {
             myfilter(result.rows);
         }
         if (selectTableName.value === "TapeExtrusion") {
@@ -1239,7 +1239,7 @@ class Color {
         (await slect(name)).rows.forEach(color => {
             const option = document.createElement('option');
             option.value = color.id;
-            option.textContent = color.color;
+            option.textContent = color.color_name;
             this.select.appendChild(option);
         });
     }
@@ -1249,7 +1249,7 @@ class AdditiveInfo {
         this.yarn = yarn;
     }
     get id() { return this.yarn.additive_id; }
-    get name() { return this.yarn.additive; }
+    get name() { return this.yarn.additive_name; }
 
 }
 class SleeveWidthDensityInfo {

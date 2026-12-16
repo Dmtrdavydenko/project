@@ -25,7 +25,7 @@ GROUP_CONCAT(
     IF(yarn.id = 2, weft_quantity, NULL),
     IF(yarn.id = 2, tape_density.density, NULL),
     IF(yarn.id = 2, color_tape.color, NULL),
-    IF(yarn.id = 2, additive.additive, NULL)
+    IF(yarn.id = 2, additive.additive_name, NULL)
   )
 SEPARATOR '') AS weft,
 GROUP_CONCAT(
@@ -33,7 +33,7 @@ GROUP_CONCAT(
     IF(yarn.id = 1, warp_quantity, NULL),
     IF(yarn.id = 1, tape_density.density, NULL),
     IF(yarn.id = 1, color_tape.color, NULL),
-    IF(yarn.id = 1, additive.additive, NULL)
+    IF(yarn.id = 1, additive.additive_name, NULL)
   )
 SEPARATOR '') AS warp
 FROM weaving_logs

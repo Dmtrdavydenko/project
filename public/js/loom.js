@@ -1754,7 +1754,7 @@ async function loadAndRenderButtons(field = "loom") {
     try {
         allNumbers = getDataT();
         //allNumbers = await request("getLoomsRecipe");
-        console.log({ looms: allNumbers });
+        console.log({ loom: allNumbers });
         for (const item of allNumbers) {
             for (const key in item) {
                 if (!isNaN(item[key]) && item[key] !== '') {
@@ -1972,7 +1972,7 @@ async function getSelectedValue() {
         body: JSON.stringify({
             action: "select",
             table: {
-                name: "looms",
+                name: "loom",
             }
         }),
     }).then((response) => response.json());
@@ -2033,7 +2033,7 @@ async function sendUpdateTextileId(update) {
             headers: { 'Content-Type': 'application/json;charset=utf-8' },
             body: JSON.stringify({
                 action: "sql",
-                query: `UPDATE looms set type_id = ${update.type_id} where loom_number = ${update.loom_number}`
+                query: `UPDATE loom set type_id = ${update.type_id} where loom_number = ${update.loom_number}`
             }),
         });
     } catch (error) {
@@ -2043,10 +2043,10 @@ async function sendUpdateTextileId(update) {
 
 (async () => {
     const dataTape = await request("getUseTape");
-    const statWarpCountData = dataTape.filter(i => i.yarn === "warp").map(i => ({ label: i.density + " " + i.color + " " + i.additive, value: Number(i.total_threads_width) }));
-    const statWeftCountData = dataTape.filter(i => i.yarn === "weft").map(i => ({ label: i.density + " " + i.color + " " + i.additive, value: Number(i.total_threads_10cm) }));
-    const statWarpLengthData = dataTape.filter(i => i.yarn === "warp").map(i => ({ label: i.density + " " + i.color + " " + i.additive, value: Number(i.total_consumption_shift) }));
-    const statWeftLengthData = dataTape.filter(i => i.yarn === "weft").map(i => ({ label: i.density + " " + i.color + " " + i.additive, value: Number(i.total_consumption_shift) }));
+    const statWarpCountData = dataTape.filter(i => i.yarn === "warp").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_threads_width) }));
+    const statWeftCountData = dataTape.filter(i => i.yarn === "weft").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_threads_10cm) }));
+    const statWarpLengthData = dataTape.filter(i => i.yarn === "warp").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_consumption_shift) }));
+    const statWeftLengthData = dataTape.filter(i => i.yarn === "weft").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_consumption_shift) }));
     console.log({
         countWarp: statWarpCountData,
         countWeft: statWeftCountData,

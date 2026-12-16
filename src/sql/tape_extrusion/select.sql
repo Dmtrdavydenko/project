@@ -13,8 +13,8 @@ SELECT
     yarn.yarn_name,
     tape_density.density,
     tape_length.length,
-    color.color,
-    additive.additive,
+    color.color_name,
+    additive.additive_name,
     tape_speed.thread_speed_id AS tape_speed,
     tape_speed.thread_time AS tape_interval
 FROM tape_extrusion

@@ -1,2 +1,2 @@
-select * from looms
+select * from loom
 where loom_id = ?;

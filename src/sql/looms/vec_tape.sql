@@ -2,8 +2,8 @@ WITH base AS (
 SELECT DISTINCT
     yt.yarn_name,
     td.density,
-    c.color,
-    a.additive,
+    c.color_name,
+    a.additive_name,
     tl.length AS tape_length
 FROM tape_extrusion te
 
@@ -25,7 +25,7 @@ consumption AS (
     t.yarn,
     t.density,
     t.color,
-    t.additive,
+    t.additive_name,
     t.tape_length,
 
         COUNT(*) AS loom_positions_count,
@@ -51,8 +51,8 @@ consumption AS (
             'warp' AS yarn,
 
             td.density,
-            c.color,
-            a.additive,
+            c.color_name,
+            a.additive_name,
             tl.length AS tape_length,
 
             speed.speed_m_min AS fabric_meter_min,
@@ -68,7 +68,7 @@ consumption AS (
             ROUND(speed.speed_m_min * wq_warp.warp_quantity, 4) AS tape_consumption_per_min,
             ROUND(speed.speed_m_min * wq_warp.warp_quantity * 720, 4) AS tape_consumption_per_shift
 
-        FROM looms l
+        FROM loom l
 
         JOIN fabric_recipe fr
             ON l.fabric_recipe_id = fr.fabric_recipe_id
@@ -77,8 +77,8 @@ consumption AS (
             ON fr.yarn_id = yt.id
            AND yt.yarn_name = 'warp'
 
-        JOIN loom_machine lm
-            ON l.model_of_the_loom_id = lm.id
+        JOIN machine_loom lm
+            ON l.machine_loom_id = lm.id
 
         JOIN tape_speed ts
             ON fr.tape_recipe_id = ts.recipe_id
@@ -110,9 +110,9 @@ consumption AS (
                     (MAX(wq2.weft_quantity) * 10),
                     4
                 ) AS speed_m_min
-            FROM looms l2
-            JOIN loom_machine lm2
-                ON l2.model_of_the_loom_id = lm2.id
+            FROM loom l2
+            JOIN machine_loom lm2
+                ON l2.machine_loom_id = lm2.id
             JOIN fabric_recipe fr2
                 ON l2.fabric_recipe_id = fr2.fabric_recipe_id
             JOIN yarn yt2
@@ -133,8 +133,8 @@ consumption AS (
             'weft' AS yarn,
 
             td.density,
-            c.color,
-            a.additive,
+            c.color_name,
+            a.additive_name,
             tl.length AS tape_length,
 
             speed.speed_m_min AS fabric_meter_min,
@@ -172,7 +172,7 @@ consumption AS (
                 4
             ) AS tape_consumption_per_shift
 
-        FROM looms l
+        FROM loom l
 
         JOIN fabric_recipe fr
             ON l.fabric_recipe_id = fr.fabric_recipe_id
@@ -181,8 +181,8 @@ consumption AS (
             ON fr.yarn_id = yt.id
            AND yt.yarn_name = 'weft'
 
-        JOIN loom_machine lm
-            ON l.model_of_the_loom_id = lm.id
+        JOIN machine_loom lm
+            ON l.machine_loom_id = lm.id
 
         JOIN sleeve_width_density swd
             ON fr.fabric_wd_id = swd.sleeve_width_density_id
@@ -220,9 +220,9 @@ consumption AS (
                     (MAX(wq2.weft_quantity) * 10),
                     4
                 ) AS speed_m_min
-            FROM looms l2
-            JOIN loom_machine lm2
-                ON l2.model_of_the_loom_id = lm2.id
+            FROM loom l2
+            JOIN machine_loom lm2
+                ON l2.machine_loom_id = lm2.id
             JOIN fabric_recipe fr2
                 ON l2.fabric_recipe_id = fr2.fabric_recipe_id
             JOIN yarn yt2
@@ -240,15 +240,15 @@ GROUP BY
     t.yarn,
     t.density,
     t.color,
-    t.additive,
+    t.additive_name,
     t.tape_length
 )
 
 SELECT
     b.yarn_name,
     b.density,
-    b.color,
-    b.additive,
+    b.color_name,
+    b.additive_name,
     b.tape_length,
 
     COALESCE(c.loom_positions_count, 0) AS loom_positions_count,
@@ -266,12 +266,12 @@ FROM base b
 
 LEFT JOIN consumption c
     ON  c.density  = b.density
-    AND c.color    = b.color
-    AND c.additive = b.additive
+    AND c.color_name    = b.color_name
+    AND c.additive_name = b.additive_name
     AND c.yarn = b.yarn_name
 
 ORDER BY
     b.yarn_name,
     b.density,
-    b.color,
-    b.additive;
+    b.color_name,
+    b.additive_name;

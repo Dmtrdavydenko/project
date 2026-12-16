@@ -1,1 +1,1 @@
-select * from looms;
+select * from loom;

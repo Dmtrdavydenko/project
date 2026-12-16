@@ -2,7 +2,7 @@ SELECT
     t.yarn,
     t.density,
     t.color,
-    t.additive,
+    t.additive_name,
 
     COUNT(*) AS positions_count,
 
@@ -85,8 +85,8 @@ FROM (
         'warp' AS yarn,
 
         td.density,
-        c.color,
-        a.additive,
+        c.color_name,
+        a.additive_name,
 
         speed.speed_m_min AS fabric_meter_min,
 
@@ -121,7 +121,7 @@ FROM (
             4
         ) AS consumption_per_shift
 
-    FROM looms l
+    FROM loom l
 
     JOIN (
 
@@ -171,10 +171,10 @@ FROM (
                 4
             ) AS speed_m_min
 
-        FROM looms l2
+        FROM loom l2
 
-        JOIN loom_machine lm2
-            ON l2.model_of_the_loom_id = lm2.id
+        JOIN machine_loom lm2
+            ON l2.machine_loom_id = lm2.id
 
         JOIN fabric_recipe fr2
             ON l2.fabric_recipe_id = fr2.fabric_recipe_id
@@ -229,8 +229,8 @@ FROM (
         'weft' AS yarn,
 
         td.density,
-        c.color,
-        a.additive,
+        c.color_name,
+        a.additive_name,
 
         speed.speed_m_min AS fabric_meter_min,
 
@@ -280,7 +280,7 @@ FROM (
             4
         ) AS consumption_per_shift
 
-    FROM looms l
+    FROM loom l
 
     JOIN (
 
@@ -304,10 +304,10 @@ FROM (
                 4
             ) AS speed_m_min
 
-        FROM looms l2
+        FROM loom l2
 
-        JOIN loom_machine lm2
-            ON l2.model_of_the_loom_id = lm2.id
+        JOIN machine_loom lm2
+            ON l2.machine_loom_id = lm2.id
 
         JOIN fabric_recipe fr2
             ON l2.fabric_recipe_id = fr2.fabric_recipe_id
@@ -362,7 +362,7 @@ GROUP BY
     t.yarn,
     t.density,
     t.color,
-    t.additive
+    t.additive_name
 
 
 ORDER BY

@@ -1480,7 +1480,7 @@ async function sendForm() {
             body: JSON.stringify({
                 action: "select",
                 table: {
-                    name: "looms",
+                    name: "loom",
                 }
             }),
         }).then((response) => response.json());

@@ -3,8 +3,8 @@ SELECT
     l.loom_number AS loom,
     yt.yarn_name AS yarn,
     td.density AS tape_density,
-    c.color AS tape_color,
-    a.additive AS tape_additive,
+    c.color_name AS tape_color,
+    a.additive_name AS tape_additive,
     MAX(
         CASE
             WHEN yt.yarn_name = 'warp' THEN wq_warp.warp_quantity
@@ -12,7 +12,7 @@ SELECT
             ELSE 0
         END
     ) AS quantity
-FROM looms l
+FROM loom l
 
 -- Присоединяем рецепты ткани
 JOIN fabric_recipe fr ON l.fabric_recipe_id = fr.fabric_recipe_id
@@ -37,8 +37,8 @@ GROUP BY
     l.loom_number,
     yt.yarn_name,
     td.density,
-    c.color,
-    a.additive
+    c.color_name,
+    a.additive_name
 
 ORDER BY
     l.loom_number,

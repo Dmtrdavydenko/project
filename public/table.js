@@ -246,7 +246,7 @@ async function loadTable() {
         //if (selectTableName.value === "tape_length") {
         //    formContainer.appendChild(renderForm(result.k));
         //}
-        //if (selectTableName.value === "looms") {
+        //if (selectTableName.value === "loom") {
         //    myfilter(result.rows);
         //}
         //if (selectTableName.value === "TapeExtrusion") {

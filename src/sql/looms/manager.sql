@@ -1,16 +1,16 @@
 SELECT
     loom_number as loom,
-    looms.fabric_recipe_id,
+    loom.fabric_recipe_id,
     sleeve_width as fabric_w,
     sleeve_density as fabric_d,
    -- CONCAT(sw.sleeve_width, '/', sd.sleeve_density) as 'w/d',
-   -- model_of_the_loom_id as model_id,
-    loom_machine.name as name,
+   -- machine_loom_id as model_id,
+    machine_loom.name as name,
     GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN weft_quantity END) AS q_weft,
     GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN tape_density.density END) AS d_weft,
     GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN color_tape.color END) AS color_weft,
-    GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN additive.additive END) AS additive_weft,
-    GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN additive.additive END) AS weft,
+    GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN additive.additive_name END) AS additive_weft,
+    GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN additive.additive_name END) AS weft,
 
     GROUP_CONCAT(CASE WHEN yarn.id = 1 THEN warp_quantity END) AS q_warp,
 
@@ -18,13 +18,13 @@ SELECT
 
     GROUP_CONCAT(CASE WHEN yarn.id = 1 THEN color_tape.color END) AS color_warp,
 
-    GROUP_CONCAT(CASE WHEN yarn.id = 1 THEN additive.additive END) AS additive_warp,
+    GROUP_CONCAT(CASE WHEN yarn.id = 1 THEN additive.additive_name END) AS additive_warp,
 
-    GROUP_CONCAT(CASE WHEN yarn.id = 1 THEN additive.additive END) AS warp
+    GROUP_CONCAT(CASE WHEN yarn.id = 1 THEN additive.additive_name END) AS warp
     
-FROM looms
-JOIN loom_machine ON looms.model_of_the_loom_id = loom_machine.id
-JOIN fabric_recipe ON looms.fabric_recipe_id = fabric_recipe.fabric_recipe_id
+FROM loom
+JOIN machine_loom ON loom.machine_loom_id = machine_loom.id
+JOIN fabric_recipe ON loom.fabric_recipe_id = fabric_recipe.fabric_recipe_id
 JOIN sleeve_width_density swd ON fabric_recipe.fabric_wd_id = swd.sleeve_width_density_id
 JOIN sleeve_width sw ON swd.sleeve_width_id = sw.sleeve_width_id
 JOIN sleeve_density sd ON swd.sleeve_density_id = sd.sleeve_density_id
@@ -44,6 +44,6 @@ GROUP BY
     loom_number,
     sleeve_width,
     sleeve_density,
-    looms.fabric_recipe_id,
-    model_of_the_loom_id
+    loom.fabric_recipe_id,
+    machine_loom_id
 ORDER BY loom_number;

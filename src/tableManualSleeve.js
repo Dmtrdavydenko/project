@@ -83,8 +83,8 @@ export class ManualRepository {
                         ELSE NULL
                     END AS quantity,
                     tape_density.density AS tape_density,
-                    c.color,
-                    ad.additive
+                    c.color_name,
+                    ad.additive_name
 
                 FROM fabric_recipe fr
                 JOIN fabric_wd f                 ON fr.fabric_recipe_id = f.fabric_wd_id

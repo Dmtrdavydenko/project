@@ -543,7 +543,7 @@ async function select(body) {
                 JOIN tape_density ON tape_knowledge.density_id = tape_density.id
                 ORDER BY tape_density.density, tape_knowledge.diameter ASC
                 `;
-                //sql = "SELECT l.loom_id, l.loom_number, l.loom_name_str, l.loom_nameId, s.speed AS loom_speed, l.weft FROM looms l JOIN speed s ON l.loom_speed = s.speed_id";
+                //sql = "SELECT l.id, l.loom_number, l.loom_name_str, l.loom_nameId, s.speed AS loom_speed, l.weft FROM loom l JOIN speed s ON l.loom_speed = s.speed_id";
                 break;
             case "machine":
                 //const field = ["thread_id", "thread_density", "thread_length"];
@@ -553,14 +553,14 @@ async function select(body) {
 
 
                 `;
-                //sql = "SELECT l.loom_id, l.loom_number, l.loom_name_str, l.loom_nameId, s.speed AS loom_speed, l.weft FROM looms l JOIN speed s ON l.loom_speed = s.speed_id";
+                //sql = "SELECT l.id, l.loom_number, l.loom_name_str, l.loom_nameId, s.speed AS loom_speed, l.weft FROM loom l JOIN speed s ON l.loom_speed = s.speed_id";
                 break;
-            case "looms":
+            case "loom":
                 sql = loadSQL("./src/sql/looms/manager.sql");
                 break;
             case "tape_speed":
                 const field = ["recipe_id", "thread_density", "thread_length"];
-                //sql = "SELECT t." + field.join(", t.") + ", c.color FROM threadPP t JOIN color c ON t.color_id = c.id";
+                //sql = "SELECT t." + field.join(", t.") + ", c.color_name FROM threadPP t JOIN color c ON t.color_id = c.id";
                 sql = `
                 SELECT density, length, thread_speed_id, thread_time
 
@@ -772,14 +772,14 @@ async function getTable(body) {
         let descRows;
         console.log("Запрос от клиента имя таблицы " + body.table.name);
         switch (body.table.name) {
-            case "looms":
+            case "loom":
                 //const field = ["thread_id", "thread_density", "thread_length"];
-                sql = "SELECT l.loom_id, l.loom_number, m.machine_name AS loom_name, s.speed AS loom_speed, l.weft FROM looms l JOIN speed s ON l.loom_speed = s.speed_id JOIN machine m ON l.machine_id = m.machine_id";
-                //sql = "SELECT l.loom_id, l.loom_number, l.loom_name_str, l.loom_nameId, s.speed AS loom_speed, l.weft FROM looms l JOIN speed s ON l.loom_speed = s.speed_id";
+                sql = "SELECT l.id, l.loom_number, m.machine_name AS loom_name, s.speed AS loom_speed, l.weft FROM loom l JOIN speed s ON l.loom_speed = s.speed_id JOIN machine m ON l.machine_id = m.machine_id";
+                //sql = "SELECT l.id, l.loom_number, l.loom_name_str, l.loom_nameId, s.speed AS loom_speed, l.weft FROM loom l JOIN speed s ON l.loom_speed = s.speed_id";
                 break;
             case "tape_speed":
                 //const field = ["thread_id", "thread_density", "thread_length"];
-                //sql = "SELECT t." + field.join(", t.") + ", c.color FROM threadPP t JOIN color c ON t.color_id = c.id";
+                //sql = "SELECT t." + field.join(", t.") + ", c.color_name FROM threadPP t JOIN color c ON t.color_id = c.id";
                 //sql = "SELECT * FROM tape_speed";
                 sql = `
                 SELECT recipe_id, density, thread_speed_id FROM tape_speed
@@ -927,6 +927,7 @@ async function insert(body) {
         return await connection.execute(
             'INSERT INTO ' + body.table.name + ' (recipe_id, color_id, additive_id) VALUES (?, ?, ?)',
             [body.tape_speed, body.color, body.additive]
+            //[body.tape_speed, body.color_name, body.additive_name]
         );
         //const [insertResult] =
         //INSERT INTO tape_extrusion (thread_id, color_id, additive_id) VALUES(1, 1, 2)
@@ -1180,8 +1181,8 @@ async function getDay(body) {
             yarn_name as type,
 
             tape_density.density,
-            color.color,
-            additive.additive,
+            color.color_name,
+            additive.additive_name,
             tape_length.length,
             tape_speed.thread_speed_id as speed,
             (tape_length.length / tape_speed.thread_speed_id) * 60000 as tape_milliseconds
@@ -1242,8 +1243,8 @@ async function getTime() {
             yarn_name as type,
 
             tape_density.density,
-            color.color,
-            additive.additive,
+            color.color_name,
+            additive.additive_name,
             tape_length.length,
             tape_speed.thread_speed_id as speed,
             (tape_length.length / tape_speed.thread_speed_id) * 60000 as tape_milliseconds
@@ -1304,8 +1305,8 @@ async function devGetTime() {
             yarn_name as type,
 
             Tape.density,
-            color.color,
-            additive.additive,
+            color.color_name,
+            additive.additive_name,
             Tape.length,
             tape_speed.thread_speed_id as speed,
             (Tape.length / tape_speed.thread_speed_id) * 60000 as tape_milliseconds
@@ -1507,8 +1508,8 @@ async function main() {
       color VARCHAR(200) NOT NULL
     );
   `;
-    const looms = `
-    CREATE TABLE IF NOT EXISTS looms (
+    const loom = `
+    CREATE TABLE IF NOT EXISTS loom (
         loom_id SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         loom_name VARCHAR(50),
         loom_speed SMALLINT UNSIGNED

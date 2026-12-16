@@ -1,3 +1,3 @@
-select loom_number, name, ppm, shuttle from looms
-JOIN loom_machine ON looms.machine_id = loom_machine.id
+select loom_number, name, ppm, shuttle from loom
+JOIN machine_loom ON loom.machine_id = machine_loom.id
 ORDER BY loom_number ASC;

@@ -1090,7 +1090,7 @@ grid.classList.add("container-grid");
 //                                ${item.tape_density} |
 //                                ${item.quantity} |
 //                                ${item.color} |
-//                                ${item.additive}
+//                                ${item.additive_name}
 //                            </div>
 //                        `).join('')}
 //                    </div>
@@ -1225,7 +1225,7 @@ grid.classList.add("container-grid");
                                 ${item.tape_density} |
                                 ${item.quantity} |
                                 ${item.color} |
-                                ${item.additive}
+                                ${item.additive_name}
                             </div>
                         `).join('')}
                     </div>

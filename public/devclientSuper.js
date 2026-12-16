@@ -1989,7 +1989,7 @@ localSpace.getTapeDensity = [
             option.value = tape.id;
 
             //option.textContent = `${tape.color}`;
-            option.textContent = `${tape.density} ${tape.additive === "нет" ? tape.color : tape.additive}`;
+            option.textContent = `${tape.density} ${tape.additive_name === "нет" ? tape.color : tape.additive_name}`;
             select.append(option);
         });
         return select;
