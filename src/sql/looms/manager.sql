@@ -8,7 +8,7 @@ SELECT
     machine_loom.name as name,
     GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN weft_quantity END) AS q_weft,
     GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN tape_density.density END) AS d_weft,
-    GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN color_tape.color END) AS color_weft,
+    GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN color_tape.color_name END) AS color_weft,
     GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN additive.additive_name END) AS additive_weft,
     GROUP_CONCAT(CASE WHEN yarn.id = 2 THEN additive.additive_name END) AS weft,
 
@@ -16,7 +16,7 @@ SELECT
 
     GROUP_CONCAT(CASE WHEN yarn.id = 1 THEN tape_density.density END) AS d_warp,
 
-    GROUP_CONCAT(CASE WHEN yarn.id = 1 THEN color_tape.color END) AS color_warp,
+    GROUP_CONCAT(CASE WHEN yarn.id = 1 THEN color_tape.color_name END) AS color_warp,
 
     GROUP_CONCAT(CASE WHEN yarn.id = 1 THEN additive.additive_name END) AS additive_warp,
 
