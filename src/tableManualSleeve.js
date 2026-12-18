@@ -87,7 +87,7 @@ export class ManualRepository {
                     ad.additive_name
 
                 FROM fabric_recipe fr
-                JOIN fabric_wd f                 ON fr.fabric_recipe_id = f.fabric_wd_id
+                JOIN fabric_type f                 ON fr.fabric_recipe_id = f.fabric_wd_id
 
                 JOIN sleeve_width_density fwd ON fr.fabric_wd_id = fwd.sleeve_width_density_id
                 JOIN sleeve_width fw   ON fwd.sleeve_width_id = fw.sleeve_width_id

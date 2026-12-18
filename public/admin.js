@@ -685,14 +685,7 @@ textArea.addEventListener('keydown', (event) => {
 
     const items = suggestions.querySelectorAll('.suggestion');
 
-
-    if (!items.length) {
-        return;
-    }
-
-
-    if (event.key === 'ArrowDown') {
-
+    if (event.key === 'ArrowDown' && items.length) {
         event.preventDefault();
 
         selectedIndex++;
@@ -704,9 +697,7 @@ textArea.addEventListener('keydown', (event) => {
         updateActiveSuggestion();
     }
 
-
-    if (event.key === 'ArrowUp') {
-
+    if (event.key === 'ArrowUp' && items.length) {
         event.preventDefault();
 
         selectedIndex--;
@@ -718,31 +709,23 @@ textArea.addEventListener('keydown', (event) => {
         updateActiveSuggestion();
     }
 
-
     if (event.key === 'Escape') {
-
         suggestions.style.display = 'none';
-
     }
 
-
-    if (event.key === 'Enter') {
-
+    if (event.key === 'Enter' && items.length) {
         event.preventDefault();
 
         const word = items[selectedIndex].dataset.word;
-
         replaceCurrentWord(word);
     }
 
     if (
-        event.key === " " ||
-        event.key === "Enter" ||
-        event.key === ";"
+        event.key === ' ' ||
+        event.key === 'Enter' ||
+        event.key === ';'
     ) {
-
         saveLastWord();
-
     }
 
 });
@@ -1341,7 +1324,7 @@ async function fetchTableStructure() {
         method: "POST",
         headers: {
             "Content-Type": "application/json;charset=utf-8",
-        },
+        },  
         body: JSON.stringify({
             action: "getColumnsAndTypesForTable",
             table: {
