@@ -681,54 +681,54 @@ function saveLastWord() {
 }
 textArea.addEventListener('input', renderHighlight);
 
-textArea.addEventListener('keydown', (event) => {
+//textArea.addEventListener('keydown', (event) => {
 
-    const items = suggestions.querySelectorAll('.suggestion');
+//    const items = suggestions.querySelectorAll('.suggestion');
 
-    if (event.key === 'ArrowDown' && items.length) {
-        event.preventDefault();
+//    if (event.key === 'ArrowDown' && items.length) {
+//        event.preventDefault();
 
-        selectedIndex++;
+//        selectedIndex++;
 
-        if (selectedIndex >= items.length) {
-            selectedIndex = 0;
-        }
+//        if (selectedIndex >= items.length) {
+//            selectedIndex = 0;
+//        }
 
-        updateActiveSuggestion();
-    }
+//        updateActiveSuggestion();
+//    }
 
-    if (event.key === 'ArrowUp' && items.length) {
-        event.preventDefault();
+//    if (event.key === 'ArrowUp' && items.length) {
+//        event.preventDefault();
 
-        selectedIndex--;
+//        selectedIndex--;
 
-        if (selectedIndex < 0) {
-            selectedIndex = items.length - 1;
-        }
+//        if (selectedIndex < 0) {
+//            selectedIndex = items.length - 1;
+//        }
 
-        updateActiveSuggestion();
-    }
+//        updateActiveSuggestion();
+//    }
 
-    if (event.key === 'Escape') {
-        suggestions.style.display = 'none';
-    }
+//    if (event.key === 'Escape') {
+//        suggestions.style.display = 'none';
+//    }
 
-    if (event.key === 'Enter' && items.length) {
-        event.preventDefault();
+//    if (event.key === 'Enter' && items.length) {
+//        event.preventDefault();
 
-        const word = items[selectedIndex].dataset.word;
-        replaceCurrentWord(word);
-    }
+//        const word = items[selectedIndex].dataset.word;
+//        replaceCurrentWord(word);
+//    }
 
-    if (
-        event.key === ' ' ||
-        event.key === 'Enter' ||
-        event.key === ';'
-    ) {
-        saveLastWord();
-    }
+//    if (
+//        event.key === ' ' ||
+//        event.key === 'Enter' ||
+//        event.key === ';'
+//    ) {
+//        saveLastWord();
+//    }
 
-});
+//});
 
 
 textArea.addEventListener('scroll', syncScroll);
