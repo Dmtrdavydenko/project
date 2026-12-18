@@ -427,15 +427,15 @@ function testMyMet(src) {
         'tokens:',
         JSON.stringify(words)
     );
-    console.log(
-        'Точки:',
-        JSON.stringify(words_point)
+    //console.log(
+    //    'Точки:',
+    //    JSON.stringify(words_point)
 
-    );
-    console.log(
-        'Вектор:',
-        JSON.stringify(words_vec2)
-    );
+    //);
+    //console.log(
+    //    'Вектор:',
+    //    JSON.stringify(words_vec2)
+    //);
 
 
     console.log(
