@@ -37,7 +37,7 @@ GROUP_CONCAT(
   )
 SEPARATOR '') AS warp
 FROM weaving_logs
-JOIN fabric_recipe ON weaving_logs.fabric_recipe_id = fabric_recipe.fabric_recipe_id
+JOIN fabric_recipe ON weaving_logs.fabric_type_id = fabric_recipe.fabric_type_id
 JOIN sleeve_width_density swd ON fabric_recipe.fabric_wd_id = swd.sleeve_width_density_id
 JOIN sleeve_width sw ON swd.sleeve_width_id = sw.sleeve_width_id
 JOIN sleeve_density sd ON swd.sleeve_density_id = sd.sleeve_density_id

@@ -71,7 +71,7 @@ consumption AS (
         FROM loom l
 
         JOIN fabric_recipe fr
-            ON l.fabric_recipe_id = fr.fabric_recipe_id
+            ON l.fabric_type_id = fr.fabric_type_id
 
         JOIN yarn yt
             ON fr.yarn_id = yt.id
@@ -114,7 +114,7 @@ consumption AS (
             JOIN machine_loom lm2
                 ON l2.machine_loom_id = lm2.id
             JOIN fabric_recipe fr2
-                ON l2.fabric_recipe_id = fr2.fabric_recipe_id
+                ON l2.fabric_type_id = fr2.fabric_type_id
             JOIN yarn yt2
                 ON fr2.yarn_id = yt2.id
             LEFT JOIN weft_quantity wq2
@@ -175,7 +175,7 @@ consumption AS (
         FROM loom l
 
         JOIN fabric_recipe fr
-            ON l.fabric_recipe_id = fr.fabric_recipe_id
+            ON l.fabric_type_id = fr.fabric_type_id
 
         JOIN yarn yt
             ON fr.yarn_id = yt.id
@@ -224,7 +224,7 @@ consumption AS (
             JOIN machine_loom lm2
                 ON l2.machine_loom_id = lm2.id
             JOIN fabric_recipe fr2
-                ON l2.fabric_recipe_id = fr2.fabric_recipe_id
+                ON l2.fabric_type_id = fr2.fabric_type_id
             JOIN yarn yt2
                 ON fr2.yarn_id = yt2.id
             LEFT JOIN weft_quantity wq2

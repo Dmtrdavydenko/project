@@ -15,7 +15,7 @@ SELECT
 FROM loom l
 
 -- Присоединяем рецепты ткани
-JOIN fabric_recipe fr ON l.fabric_recipe_id = fr.fabric_recipe_id
+JOIN fabric_recipe fr ON l.fabric_type_id = fr.fabric_type_id
 
 -- Присоединяем тип нити
 JOIN yarn yt ON fr.yarn_id = yt.id

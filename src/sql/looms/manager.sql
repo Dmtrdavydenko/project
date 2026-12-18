@@ -1,6 +1,6 @@
 SELECT
     loom_number as loom,
-    loom.fabric_recipe_id,
+    loom.fabric_type_id,
     sleeve_width as fabric_w,
     sleeve_density as fabric_d,
    -- CONCAT(sw.sleeve_width, '/', sd.sleeve_density) as 'w/d',
@@ -24,7 +24,7 @@ SELECT
     
 FROM loom
 JOIN machine_loom ON loom.machine_loom_id = machine_loom.id
-JOIN fabric_recipe ON loom.fabric_recipe_id = fabric_recipe.fabric_recipe_id
+JOIN fabric_recipe ON loom.fabric_type_id = fabric_recipe.fabric_type_id
 JOIN sleeve_width_density swd ON fabric_recipe.fabric_wd_id = swd.sleeve_width_density_id
 JOIN sleeve_width sw ON swd.sleeve_width_id = sw.sleeve_width_id
 JOIN sleeve_density sd ON swd.sleeve_density_id = sd.sleeve_density_id
@@ -44,6 +44,6 @@ GROUP BY
     loom_number,
     sleeve_width,
     sleeve_density,
-    loom.fabric_recipe_id,
+    loom.fabric_type_id,
     machine_loom_id
 ORDER BY loom_number;

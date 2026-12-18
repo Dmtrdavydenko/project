@@ -730,6 +730,7 @@ textArea.addEventListener('keydown', (event) => {
 
 });
 
+
 textArea.addEventListener('scroll', syncScroll);
 
 const resizeObserver = new ResizeObserver(() => {

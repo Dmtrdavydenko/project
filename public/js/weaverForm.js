@@ -997,7 +997,7 @@ class SleeveWidthDensityInfo {
     constructor(row) {
         Object.assign(this, row);
     }
-    get id() { return this.fabric_recipe_id; }
+    get id() { return this.fabric_type_id; }
     get sleeve_width_id() { return this.sleeve_width_id; }
     get sleeve_density_id() { return this.sleeve_density_id; }
     get width() { return this.sleeve_width; }
@@ -1069,10 +1069,10 @@ grid.classList.add("container-grid");
 //                grid.innerHTML = str||"";
 //                const grouped = new Map();
 //                filteredByTape.forEach(item => {
-//                    if (!grouped.has(item.fabric_recipe_id)) {
-//                        grouped.set(item.fabric_recipe_id, []);
+//                    if (!grouped.has(item.fabric_type_id)) {
+//                        grouped.set(item.fabric_type_id, []);
 //                    }
-//                    grouped.get(item.fabric_recipe_id).push(item);
+//                    grouped.get(item.fabric_type_id).push(item);
 //                });
 //                const ids = [...grouped.keys()];;
 //                console.log(ids, grouped);
@@ -1204,10 +1204,10 @@ grid.classList.add("container-grid");
                     grid.innerHTML = str || "";
                     const grouped = new Map();
                     filteredByTape.forEach(item => {
-                        if (!grouped.has(item.fabric_recipe_id)) {
-                            grouped.set(item.fabric_recipe_id, []);
+                        if (!grouped.has(item.fabric_type_id)) {
+                            grouped.set(item.fabric_type_id, []);
                         }
-                        grouped.get(item.fabric_recipe_id).push(item);
+                        grouped.get(item.fabric_type_id).push(item);
                     });
                     const ids = [...grouped.keys()];;
                     console.log(ids, grouped);

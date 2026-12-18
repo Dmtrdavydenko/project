@@ -1,5 +1,5 @@
 SELECT
-    fr.fabric_recipe_id,
+    fr.fabric_type_id,
     fw.sleeve_width,
     fd.sleeve_density,
     type.yarn_name,
@@ -34,5 +34,5 @@ fd.sleeve_density,
 tape_density,
 c.color_name,
 ad.additive_name,
-fr.fabric_recipe_id,
+fr.fabric_type_id,
 type.yarn_name DESC
