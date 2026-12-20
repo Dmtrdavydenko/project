@@ -369,7 +369,7 @@ ORDER BY
     t.yarn,
     total_consumption_shift;
     */
-    SELECT
+SELECT
     t.yarn,
     t.density,
     t.color_name,

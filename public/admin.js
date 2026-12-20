@@ -112,8 +112,8 @@ function escapeHtml(text) {
 }
 const keywordGroups = {
     keyword: [
-        "select", "from", "where", "with","left","join", "on",
-        "group by","order by", "having"
+        "select", "from", "where", "with", "left", "join", "on",
+        "group by", "order by", "having"
     ],
 
     function: [
@@ -143,6 +143,21 @@ const keywordGroups = {
     ]
 };
 
+
+function normalizeAlphabet(text) {
+    const alphabet = "abcdefghijklmnopqrstuvwxyz";
+
+    return text.toLowerCase().split("").map(char => {
+        const index = alphabet.indexOf(char);
+
+        if (index === -1) return null;
+
+        return (index / (alphabet.length - 1)) * 2 - 1;
+    });
+}
+
+// Пример
+console.log(normalizeAlphabet("hello"));
 
 const wordMemory = {};
 
@@ -219,259 +234,6 @@ function pointsToVectors(points) {
 
     return vectors;
 }
-function testMyMet(src) {
-    function getAllKeywords() {
-        const result = [];
-
-        Object.entries(keywordGroups).forEach(
-            ([className, words]) => {
-
-                if (className === 'text') {
-                    return;
-                }
-
-                words.forEach(word => {
-                    result.push({
-                        word: word.toUpperCase(),
-                        className
-                    });
-                });
-            }
-        );
-
-        return result;
-    }
-    function getAllWords() {
-
-        return Object
-            .entries(wordMemory)
-            .map(([word, data]) => ({
-
-                word,
-
-                count: data.count,
-
-                vector: data.vector,
-
-                className: "memory"
-
-            }));
-
-    }
-    function getCurrentWord() {
-        const text = textArea.value.toUpperCase();
-        const cursor = textArea.selectionStart;
-
-        const before = text.slice(0, cursor);
-
-        const match = before.match(/[a-zA-Z_][a-zA-Z0-9_]*$/);
-
-        return match ? match[0] : '';
-    }
-    function wordToPoints(word) {
-        return [...word].map((char, position) => [
-            char.charCodeAt(0),
-            position
-        ]);
-    }
-    function pointsToVectors(points) {
-        const vectors = [];
-
-        let previous = [0, 0];
-
-        for (const point of points) {
-            vectors.push([
-                point[0] - previous[0],
-                point[1] - previous[1]
-            ]);
-
-            previous = point;
-        }
-
-        return vectors;
-    }
-    function cosineSimilarity(a, b) {
-        const dot =
-            a[0] * b[0] +
-            a[1] * b[1];
-
-        const lengthA =
-            Math.sqrt(a[0] ** 2 + a[1] ** 2);
-
-        const lengthB =
-            Math.sqrt(b[0] ** 2 + b[1] ** 2);
-
-        if (lengthA === 0 || lengthB === 0) {
-            return 0;
-        }
-
-        return dot / (lengthA * lengthB);
-    }
-    function euclideanDistance(a, b) {
-        return Math.sqrt(
-            (a[0] - b[0]) ** 2 +
-            (a[1] - b[1]) ** 2
-        );
-    }
-    function lengthDifference(a, b) {
-        const lengthA = Math.sqrt(a.reduce((s, x) => s + x * x, 0));
-        const lengthB = Math.sqrt(b.reduce((s, x) => s + x * x, 0));
-
-        return Math.abs(lengthA - lengthB);
-    }
-    function lengthRatio(a, b) {
-        const lengthA = Math.sqrt(
-            a.reduce((sum, x) => sum + x ** 2, 0)
-        );
-
-        const lengthB = Math.sqrt(
-            b.reduce((sum, x) => sum + x ** 2, 0)
-        );
-
-        if (lengthA === 0 || lengthB === 0) {
-            return 0;
-        }
-
-        return Math.min(lengthA, lengthB) / Math.max(lengthA, lengthB);
-    }
-    function wordSimilarity(wordA, wordB) {
-        const pointsA = wordToPoints(wordA);
-        const pointsB = wordToPoints(wordB);
-
-        const vectorsA = pointsToVectors(pointsA);
-        const vectorsB = pointsToVectors(pointsB);
-        //console.log("pointA",...pointsA);
-        //console.log("pointB", ...pointsB);
-        //console.log("vec__A",...vectorsA);
-        //console.log("vec__B", ...vectorsB);
-
-        const count = Math.min(
-            vectorsA.length,
-            vectorsB.length
-        );
-
-        //console.log(count);
-
-        if (count === 0) {
-            return 0;
-        }
-
-        let sum = 0;
-
-        for (let i = 0; i < count; i++) {
-            sum += cosineSimilarity(
-                vectorsA[i],
-                vectorsB[i]
-            ) * lengthRatio(vectorsA[i], vectorsB[i]);
-        }
-        //console.log(sum, count);
-        //console.log(sum/count);
-
-        return sum / count;
-    }
-    function getSuggestions(input, limit = 10) {
-        if (!input) {
-            return [];
-        }
-
-        const candidates = [
-            ...getAllKeywords(),
-            //...getAllWords()
-        ];
-
-        return candidates
-            .map(item => ({
-                ...item,
-                score: wordSimilarity(input, item.word)
-            }))
-            .filter(item => item.score > 0)
-            .sort((a, b) => b.score - a.score)
-            .slice(0, limit);
-    }
-
-    const currentWord = getCurrentWord();
-    console.log(currentWord);
-
-
-    const words = src
-        .toUpperCase()
-        .split(/\s+/)
-        .filter(Boolean);
-
-
-    //words.forEach(word => {
-
-    //    rememberWord(word);
-
-    //});
-
-    const words_point = words.map(i => wordToPoints(i));
-    const words_vec2 = words.map(i => pointsToVectors(wordToPoints(i)));
-
-    let model = {}
-    model["input"] = src;
-    model["tokens"] = words;
-    model["point"] = words_point;
-    model["vector"] = words_vec2;
-
-    console.log(
-        model
-    );
-
-    console.log(
-        'Ввод:',
-        src
-    );
-
-    console.log(
-        'tokens:',
-        JSON.stringify(words)
-    );
-    //console.log(
-    //    'Точки:',
-    //    JSON.stringify(words_point)
-
-    //);
-    //console.log(
-    //    'Вектор:',
-    //    JSON.stringify(words_vec2)
-    //);
-
-
-    console.log(
-        "Память:",
-        wordMemory
-    );
-    console.log(
-        "Память:",
-        JSON.stringify(wordMemory)
-    );
-    console.log(
-        "SQL:",
-        getAllKeywords()
-    );
-    if (!currentWord) {
-        suggestions.style.display = 'none';
-        return;
-    }
-
-    if (currentWord) {
-        const suggestions = getSuggestions(currentWord, 7);
-
-        console.log(
-            'Ввод:',
-            currentWord
-        );
-
-
-
-        console.log(
-            'Подходящие:',
-            suggestions
-        );
-        showSuggestions(suggestions);
-    }
-}
 function showSuggestions(words) {
 
     if (!words.length) {
@@ -481,6 +243,7 @@ function showSuggestions(words) {
 
     selectedIndex = 0;
 
+                    //${item.score.toFixed(2)}
     suggestions.innerHTML = words
         .map((item, index) => `
             <div
@@ -490,7 +253,7 @@ function showSuggestions(words) {
                 ${item.word}
 
                 <span class="suggestion-score">
-                    ${item.score.toFixed(2)}
+                    ${item.score}
                 </span>
             </div>
         `)
@@ -566,17 +329,459 @@ function replaceCurrentWord(word) {
 let selectedIndex = 0;
 
 
+function testMyMet(src) {
+    function getAllKeywords() {
+        const result = [];
+
+        Object.entries(keywordGroups).forEach(
+            ([className, words]) => {
+
+                if (className === 'text') {
+                    return;
+                }
+
+                words.forEach(word => {
+                    result.push({
+                        word: word.toUpperCase(),
+                        className
+                    });
+                });
+            }
+        );
+
+        return result;
+    }
+    function getAllKeywordsMap() {
+        const result = {};
+
+        Object.entries(keywordGroups).forEach(
+            ([className, words]) => {
+
+                if (className === 'text') {
+                    return;
+                }
+
+                words.forEach(word => {
+                    result[word.toUpperCase()] = "<sql>";
+                });
+            }
+        );
+
+        return result;
+    }
+
+    function getAllWords() {
+
+        return Object
+            .entries(wordMemory)
+            .map(([word, data]) => ({
+
+                word,
+
+                count: data.count,
+
+                vector: data.vector,
+
+                className: "memory"
+
+            }));
+
+    }
+    function getCurrentWord() {
+        const text = textArea.value.toUpperCase();
+        const cursor = textArea.selectionStart;
+
+        const before = text.slice(0, cursor);
+
+        const match = before.match(/[a-zA-Z_][a-zA-Z0-9_]*$/);
+
+        return match ? match[0] : '';
+    }
+    function wordToPoints(word) {
+        return [...word].map((char, position) => [
+            char.charCodeAt(0),
+            position
+        ]);
+    }
+    function wordToPointsC(word) {
+        return [...word].map((char) => char.charCodeAt(0));
+    }
+    function pointsToVectors(points) {
+        const vectors = [];
+
+        let previous = [0];
+
+        for (const point of points) {
+            vectors.push(
+                point - previous
+                //point[1] - previous[1]
+            );
+
+            previous = point;
+        }
+
+        return vectors;
+    }
+    function euclideanDistance(a, b) {
+        return Math.sqrt(
+            (a[0] - b[0]) ** 2 +
+            (a[1] - b[1]) ** 2
+        );
+    }
+    function lengthDifference(a, b) {
+        const lengthA = Math.sqrt(a.reduce((s, x) => s + x * x, 0));
+        const lengthB = Math.sqrt(b.reduce((s, x) => s + x * x, 0));
+
+        return Math.abs(lengthA - lengthB);
+    }
+    function lengthRatio(a, b) {
+        const lengthA = Math.sqrt(
+            a.reduce((sum, x) => sum + x ** 2, 0)
+        );
+
+        const lengthB = Math.sqrt(
+            b.reduce((sum, x) => sum + x ** 2, 0)
+        );
+
+        if (lengthA === 0 || lengthB === 0) {
+            return 0;
+        }
+
+        return Math.min(lengthA, lengthB) / Math.max(lengthA, lengthB);
+    }
+
+
+    function cosineSimilarity(vectorA, vectorB) {
+        //const minLength = Math.min(vectorA.length, vectorB.length);
+        const minLength = vectorA.length;
+        console.log(
+            'cosineSimilarity:',
+            JSON.stringify(vectorA), JSON.stringify(vectorB)
+        );
+        let dotProduct = 0;
+        let magnitudeA = 0;
+        let magnitudeB = 0;
+
+        for (let i = 0; i < minLength; i++) {
+            dotProduct += vectorA[i] * vectorB[i];
+            magnitudeA += vectorA[i] ** 2;
+            magnitudeB += vectorB[i] ** 2;
+        }
+
+        if (magnitudeA === 0 || magnitudeB === 0) {
+            return 0;
+        }
+
+        return dotProduct / (Math.sqrt(magnitudeA) * Math.sqrt(magnitudeB));
+    }
+
+    // Пример
+    const A = [83, -14];
+    const B = [83, -14, 7, -7];
+
+    //console.log(cosineSimilarity(A, B)); // 1
+
+    //function normalizeAlphabet(text) {
+    //    const alphabet = "abcdefghijklmnopqrstuvwxyz".toUpperCase();
+    //    return text.toUpperCase().split("").map(char => {
+    //        const index = alphabet.indexOf(char);
+
+    //        if (index === -1) return null;
+
+    //        return (index / (alphabet.length - 1)) * 2 - 1;
+    //    });
+    //}
+
+
+    //function normalizeAlphabet(text) {
+    //    const vowels = "AEIOU";
+    //    const consonants = "BCDFGHJKLMNPQRSTVWXYZ";
+
+    //    return text.toUpperCase().split("").map(char => {
+    //        if (vowels.includes(char)) {
+    //            const index = vowels.indexOf(char);
+    //            return -1 + (index / (vowels.length - 1));
+    //        }
+
+    //        if (consonants.includes(char)) {
+    //            const index = consonants.indexOf(char);
+    //            return index / (consonants.length - 1);
+    //        }
+
+    //        return null;
+    //    });
+    //}
+    //function normalizeAlphabet(text) {
+    //    const vowels = "AEIOU";
+    //    const consonants = "BCDFGHJKLMNPQRSTVWXYZ";
+
+    //    return text.toUpperCase().split("").map(char => {
+    //        if (vowels.includes(char)) {
+    //            const index = vowels.indexOf(char);
+    //            const value = Math.round(index / (vowels.length - 1) * 255);
+
+    //            return [value, 0, 0, 255];
+    //        }
+
+    //        if (consonants.includes(char)) {
+    //            const index = consonants.indexOf(char);
+    //            const value = Math.round(index / (consonants.length - 1) * 255);
+
+    //            return [0, value, 0, 255];
+    //        }
+
+    //        return [0, 0, 0, 0];
+    //    });
+    //}
+
+    //function normalizeAlphabet(text) {
+    //    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    //    return text.toUpperCase().split("").map(char => {
+    //        const index = alphabet.indexOf(char);
+
+    //        if (index === -1) return [0, 0, 0, 0];
+
+    //        const value = Math.round(
+    //            index / (alphabet.length - 1) * 0xFFFFFF
+    //        );
+
+    //        return [
+    //            (value >> 16) & 255,
+    //            (value >> 8) & 255,
+    //            value & 255,
+    //            255
+    //        ];
+    //    });
+    //}
+
+    function normalizeAlphabet(text) {
+        const vowels = "AEIOU";
+        const consonants = "BCDFGHJKLMNPQRSTVWXYZ";
+
+        function getRGB(char, alphabet) {
+            const index = alphabet.indexOf(char);
+
+            if (index === -1) return null;
+
+            const value = Math.round(
+                index / Math.max(1, alphabet.length - 1) * 0xFFFFFF
+            );
+
+            return [
+                (value >> 16) & 255,
+                (value >> 8) & 255,
+                value & 255,
+                255
+            ];
+        }
+
+        return text.toUpperCase().split("").map(char => {
+            return getRGB(char, vowels)
+                || getRGB(char, consonants)
+                || [0, 0, 0, 0];
+        });
+    }
+
+    //console.log(normalizeAlphabet("hello"));
+
+
+    // Пример
+    //console.log(normalizeAlphabet("hello"));
+
+
+    function wordSimilarity(wordSrc, wordB) {
+
+
+        //const pointsA = wordToPointsC(wordSrc);
+        //const pointsB = wordToPointsC(wordB);
+
+        const pointsA = normalizeAlphabet(wordSrc);
+        const pointsB = normalizeAlphabet(wordB);
+
+
+        const vectorsSrc = pointsToVectors(pointsA);
+        const vectorsB = pointsToVectors(pointsB);
+
+        //console.log("pointA",...pointsA);
+        //console.log("pointB", ...pointsB);
+        //console.log("vec__A",...vectorsSrc);
+        //console.log("vec__B", ...vectorsB);
+
+        const count = Math.min(
+            vectorsSrc.length,
+            vectorsB.length
+        );
+        //console.log(
+        //    'word:',
+        //    JSON.stringify(wordSrc), JSON.stringify(wordB), JSON.stringify(count)
+        //);
+        //console.log(
+        //    'point:',
+        //    JSON.stringify(pointsA), JSON.stringify(pointsB), JSON.stringify(count)
+        //);
+        //console.log(
+        //    'vector:',
+        //    JSON.stringify(vectorsSrc), JSON.stringify(vectorsB), JSON.stringify(count)
+        //);
+        //if (count === 0) {
+        //    return 0;
+        //}
+
+        let sum = 0;
+
+        sum = cosineSimilarity(pointsA.flat(), pointsB.flat());// * lengthRatio(vectorsA, vectorsB);
+        console.log(sum, count);
+        //console.log(sum/count);
+
+        return sum;// / count;
+    }
+
+
+    function getSuggestions(input, limit = 10) {
+        if (!input) {
+            return [];
+        }
+
+        const candidates = [
+            ...getAllKeywords(),
+            //...getAllWords()
+        ];
+        //console.log(candidates);
+        return candidates
+            .map(item => ({
+                ...item, score: wordSimilarity(input, item.word)
+            }))
+            .filter(item => item.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, limit);
+    }
+
+    const currentWord = getCurrentWord();
+    console.log("currentWord:" + currentWord);
+
+
+    const cursor = textArea.selectionStart;
+
+    // Исходный текст с маркером курсора
+    const srcWithCaret = textArea.value.slice(0, cursor) + ' <CARET> ' + textArea.value.slice(cursor);
+
+    const caret = srcWithCaret.toUpperCase();
+
+    const wordsMeta = caret.split(/\s+/).filter(Boolean);
+
+    console.log('Ввод:', caret);
+    console.log('Слова:', wordsMeta);
+
+    const words = src.toUpperCase().split(/\s+/).filter(Boolean);
+
+
+    //words.forEach(word => {
+
+    //    rememberWord(word);
+
+    //});
+    const tokenSql = getAllKeywordsMap();
+    tokenSql["<CARET>"] = "<CARET>";
+    const type = wordsMeta.map((item) => tokenSql[item] || "<user>");
+
+
+
+    const words_point = words.map(i => wordToPoints(i));
+    const char_code = words.map(i => wordToPointsC(i));
+    const words_vec2 = words.map(i => pointsToVectors(wordToPoints(i)));
+
+    let model = {}
+    model["input"] = src;
+    model["tokens"] = words;
+    model["type"] = type;
+    model["char_code"] = char_code;
+    model["point"] = words_point;
+    model["vector"] = words_vec2;
+
+    //console.log(
+    //    model
+    //);
+
+    console.log(
+        'Ввод:',
+        src
+    );
+
+    console.log(
+        'tokens:',
+        JSON.stringify(words)
+    );
+    console.log(
+        'type:',
+        JSON.stringify(type)
+    );
+    console.log(
+        'char_code:',
+        JSON.stringify(char_code)
+    );
+
+    //console.log(
+    //    'Точки:',
+    //    JSON.stringify(words_point)
+
+    //);
+    //console.log(
+    //    'Вектор:',
+    //    JSON.stringify(words_vec2)
+    //);
+
+
+    console.log(
+        "Память:",
+        wordMemory
+    );
+    console.log(
+        "Память:",
+        JSON.stringify(wordMemory)
+    );
+    //console.log(
+    //    "SQL:",
+    //    getAllKeywords()
+    //);
+    //const caretIndex = type.indexOf("<CARET>");
+
+    //if (caretIndex > 0 && type[caretIndex - 1] === "<user>") {
+    //    return false;
+    //}
+    if (!currentWord) {
+        suggestions.style.display = 'none';
+        return;
+    }
+
+    if (currentWord) {
+        const suggestions = getSuggestions(currentWord, 7);
+
+        console.log(
+            'Ввод:',
+            currentWord
+        );
+
+
+
+        console.log(
+            'Подходящие:',
+            suggestions
+        );
+        //showSuggestions(suggestions);
+    }
+}
 function renderHighlight() {
 
     let html = escapeHtml(textArea.value);
     const input = html.toUpperCase();
+    console.log("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
+    console.log({ srcStr: input });
 
-    console.log(input);
-
-    //rememberInput(input);
+    //rememberWord(input);
 
     testMyMet(input);
-
+    console.log(wordMemory);
 
     Object.entries(keywordGroups).forEach(([className, words]) => {
 
@@ -923,7 +1128,7 @@ selectTable.addEventListener("change", async () => {
 
     };
     render(data[0]);
-    
+
 
     for (const metaData of data[1]) {
 
@@ -1325,7 +1530,7 @@ async function fetchTableStructure() {
         method: "POST",
         headers: {
             "Content-Type": "application/json;charset=utf-8",
-        },  
+        },
         body: JSON.stringify({
             action: "getColumnsAndTypesForTable",
             table: {
