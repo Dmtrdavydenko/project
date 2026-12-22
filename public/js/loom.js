@@ -2042,56 +2042,56 @@ async function sendUpdateTextileId(update) {
 };
 
 (async () => {
-    const dataTape = await request("getUseTape");
-    const statWarpCountData = dataTape.filter(i => i.yarn === "warp").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_threads_width) }));
-    const statWeftCountData = dataTape.filter(i => i.yarn === "weft").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_threads_10cm) }));
-    const statWarpLengthData = dataTape.filter(i => i.yarn === "warp").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_consumption_shift) }));
-    const statWeftLengthData = dataTape.filter(i => i.yarn === "weft").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_consumption_shift) }));
-    console.log({
-        countWarp: statWarpCountData,
-        countWeft: statWeftCountData,
-        lengthWarp: statWarpLengthData,
-        lengthWeft: statWeftLengthData
-    })
+    //const dataTape = await request("getUseTape");
+    //const statWarpCountData = dataTape.filter(i => i.yarn === "warp").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_threads_width) }));
+    //const statWeftCountData = dataTape.filter(i => i.yarn === "weft").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_threads_10cm) }));
+    //const statWarpLengthData = dataTape.filter(i => i.yarn === "warp").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_consumption_shift) }));
+    //const statWeftLengthData = dataTape.filter(i => i.yarn === "weft").map(i => ({ label: i.density + " " + i.color + " " + i.additive_name, value: Number(i.total_consumption_shift) }));
+    //console.log({
+    //    countWarp: statWarpCountData,
+    //    countWeft: statWeftCountData,
+    //    lengthWarp: statWarpLengthData,
+    //    lengthWeft: statWeftLengthData
+    //})
 
-    const warpCount = document.createElement("div");
-    const weftCount = document.createElement("div");
-    const warpLength = document.createElement("div");
-    const weftLength = document.createElement("div");
-    new CircularChart({
-        container: document.getElementById('warp-count'),
+    //const warpCount = document.createElement("div");
+    //const weftCount = document.createElement("div");
+    //const warpLength = document.createElement("div");
+    //const weftLength = document.createElement("div");
+    //new CircularChart({
+    //    container: document.getElementById('warp-count'),
 
-        centerText: 'Основа Кол-во',
+    //    centerText: 'Основа Кол-во',
 
-        data: statWarpCountData
-    }).render();
-
-
-    new CircularChart({
-        container: document.getElementById('weft-count'),
-
-        centerText: 'Уток Кол-во',
-
-        data: statWeftCountData
-    }).render();
+    //    data: statWarpCountData
+    //}).render();
 
 
-    new CircularChart({
-        container: document.getElementById('warp-length'),
+    //new CircularChart({
+    //    container: document.getElementById('weft-count'),
 
-        centerText: 'Основа M',
+    //    centerText: 'Уток Кол-во',
 
-        data: statWarpLengthData
-    }).render();
+    //    data: statWeftCountData
+    //}).render();
 
 
-    new CircularChart({
-        container: document.getElementById('weft-length'),
+    //new CircularChart({
+    //    container: document.getElementById('warp-length'),
 
-        centerText: 'Уток M',
+    //    centerText: 'Основа M',
 
-        data: statWeftLengthData
-    }).render();
+    //    data: statWarpLengthData
+    //}).render();
+
+
+    //new CircularChart({
+    //    container: document.getElementById('weft-length'),
+
+    //    centerText: 'Уток M',
+
+    //    data: statWeftLengthData
+    //}).render();
 
     // Запускаем загрузку и рендер кнопок
     const looms_fabric_recipe = await loadAndRenderButtons();
