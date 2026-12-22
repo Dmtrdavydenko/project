@@ -2059,7 +2059,7 @@ async function getAccessToken(code) {
 }
 
 
-const server = http.createServer();
+//const server = http.createServer();
 
 let userpages = "";
 async function getUserBySession(req) {
